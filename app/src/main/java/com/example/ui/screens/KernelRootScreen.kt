@@ -127,9 +127,9 @@ fun KernelRootScreen(
     if (showResetConfirm) {
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
-            title = { Text("Reset Battery Stats?") },
+            title = { Text("Zresetować statystyki baterii?") },
             text = {
-                Text("This runs Android's batterystats reset with root privileges to start a fresh tracking window.")
+                Text("Spowoduje to uruchomienie polecenia resetu Android batterystats z uprawnieniami root w celu rozpoczęcia nowego cyklu pomiarowego.")
             },
             confirmButton = {
                 Button(
@@ -142,12 +142,12 @@ fun KernelRootScreen(
                         contentColor = MaterialTheme.colorScheme.background
                     )
                 ) {
-                    Text("Reset")
+                    Text("Resetuj")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) {
-                    Text("Cancel")
+                    Text("Anuluj")
                 }
             }
         )
@@ -160,7 +160,7 @@ fun KernelRootScreen(
     ) {
         item(key = "system_segment_bar") {
             SegmentedPillBar(
-                options = listOf("General", "Notifs", "Theme", "Logger", "About"),
+                options = listOf("Ogólne", "Powiadom.", "Wygląd", "Logi", "O aplikacji"),
                 selectedIndex = uiState.systemSectionIndex.coerceIn(0, 4),
                 onSelect = onSelectSystemSection,
                 testTagPrefix = "system_segment"
@@ -195,20 +195,20 @@ fun KernelRootScreen(
                     }
                     TelemetryCard(accentGlow = accent) {
                         SectionHeader(
-                            title = "Root Access",
+                            title = "Dostęp Root",
                             subtitle = when (root.state) {
-                                RootState.GRANTED -> root.suVersion.ifBlank { "Superuser access active" }
-                                RootState.CHECKING -> "Checking for su binary…"
-                                RootState.UNAVAILABLE -> "Standard mode (no root detected)"
+                                RootState.GRANTED -> root.suVersion.ifBlank { "Dostęp superużytkownika aktywny" }
+                                RootState.CHECKING -> "Sprawdzanie pliku binarnego su…"
+                                RootState.UNAVAILABLE -> "Tryb standardowy (nie wykryto roota)"
                             },
                             icon = Icons.Filled.AdminPanelSettings,
                             accentColor = accent,
                             trailing = {
                                 StatusPillBadge(
                                     label = when (root.state) {
-                                        RootState.GRANTED -> "Granted"
-                                        RootState.CHECKING -> "Checking"
-                                        RootState.UNAVAILABLE -> "Standard"
+                                        RootState.GRANTED -> "Przyznany"
+                                        RootState.CHECKING -> "Sprawdzanie"
+                                        RootState.UNAVAILABLE -> "Standardowy"
                                     },
                                     color = accent,
                                     pulsing = root.state == RootState.GRANTED
@@ -225,12 +225,12 @@ fun KernelRootScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Use root hardware probes",
+                                    text = "Używaj sond sprzętowych root",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Reads sysfs fuel gauge, thermal zones, wakelocks, and alarm stats",
+                                    text = "Odczytuje kontroler baterii sysfs, strefy termiczne, wakelocki i statystyki alarmów",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -284,7 +284,7 @@ fun KernelRootScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Reset Stats", color = sem.amber)
+                                    Text("Resetuj stat.", color = sem.amber)
                                 }
                             }
                         }
