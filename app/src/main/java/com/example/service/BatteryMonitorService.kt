@@ -592,11 +592,11 @@ class BatteryMonitorService : Service() {
             val sign = if (snapshot.currentMa > 0.5) "+" else ""
             val etaText = when {
                 snapshot.isCharging && snapshot.chargeTimeRemainingMs != null ->
-                    "Full ${FormatUtils.formatDuration(snapshot.chargeTimeRemainingMs)}"
+                    "Do pełna ${FormatUtils.formatDuration(snapshot.chargeTimeRemainingMs)}"
                 !snapshot.isCharging && snapshot.estimatedDrainRemainingMs != null ->
-                    "${FormatUtils.formatDuration(snapshot.estimatedDrainRemainingMs)} left"
-                snapshot.isCharging -> "Charging"
-                else -> "Est. --"
+                    "Pozostało ${FormatUtils.formatDuration(snapshot.estimatedDrainRemainingMs)}"
+                snapshot.isCharging -> "Ładowanie"
+                else -> "Szac. --"
             }
 
             val nowParts = buildList {
@@ -621,8 +621,8 @@ class BatteryMonitorService : Service() {
                 )
             }
 
-            val activeRateText = String.format(Locale.US, "Active %.1f%%/h", snapshot.activeRatePercentPerHr)
-            val idleRateText = String.format(Locale.US, "Idle %.1f%%/h", snapshot.idleRatePercentPerHr)
+            val activeRateText = String.format(Locale.US, "Aktywny %.1f%%/h", snapshot.activeRatePercentPerHr)
+            val idleRateText = String.format(Locale.US, "Spoczynek %.1f%%/h", snapshot.idleRatePercentPerHr)
             val rowRates = "$activeRateText · $idleRateText"
 
             val unpluggedUsedPct = (snapshot.screenOnUsedPercent + snapshot.screenOffUsedPercent).coerceAtLeast(0.0)
@@ -662,7 +662,7 @@ class BatteryMonitorService : Service() {
             return BatterySnapshot(
                 levelPercent = level,
                 isCharging = charging,
-                statusLabel = if (charging) "Charging" else "Discharging"
+                statusLabel = if (charging) "Ładowanie" else "Rozładowywanie"
             )
         }
 
