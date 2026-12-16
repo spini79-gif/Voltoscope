@@ -45,7 +45,7 @@ object TelemetryInsights {
                 packageName = pkg,
                 title = label,
                 category = "App",
-                detail = "Active lock: ${topTag.ifBlank { "WakeLock" }} (${locks.size})",
+                detail = "Aktywna blokada: ${topTag.ifBlank { "WakeLock" }} (${locks.size})",
                 durationMs = heldMs.coerceAtLeast(matchedApp?.wakelockTimeMs ?: 0L),
                 wakeupCount = matchedApp?.wakelockCount ?: locks.size,
                 isActiveNow = true,
@@ -61,11 +61,11 @@ object TelemetryInsights {
                 val effectiveMs = maxOf(app.wakelockTimeMs, app.screenOffTimeMs / 2L)
                 val detail = when {
                     app.wakelockTimeMs > 0L && app.wakelockDetails.isNotEmpty() ->
-                        "Wakelock ${app.wakelockDetails.first().name} • ${app.wakelockCount} wakes"
+                        "Wakelock ${app.wakelockDetails.first().name} • ${app.wakelockCount} wybudzeń"
                     app.wakelockTimeMs > 0L ->
-                        "Held wakelock ${FormatUtils.formatDuration(app.wakelockTimeMs)} (${app.wakelockCount}x)"
+                        "Utrzymywano wakelock ${FormatUtils.formatDuration(app.wakelockTimeMs)} (${app.wakelockCount}x)"
                     else ->
-                        "Screen-off activity ${FormatUtils.formatDuration(app.screenOffTimeMs)}"
+                        "Aktywność przy wył. ekranie ${FormatUtils.formatDuration(app.screenOffTimeMs)}"
                 }
                 if (existing == null) {
                     candidates[key] = AwakeBlameItem(
@@ -99,7 +99,7 @@ object TelemetryInsights {
                     packageName = alarm.packageName,
                     title = alarm.appName,
                     category = "App",
-                    detail = "${alarm.wakeupCount} alarm wakes" + if (topAct.isNotBlank()) " · $topAct" else "",
+                    detail = "${alarm.wakeupCount} wybudzeń alarmów" + if (topAct.isNotBlank()) " · $topAct" else "",
                     durationMs = alarmScoreMs,
                     wakeupCount = alarm.wakeupCount,
                     isActiveNow = false,
@@ -110,7 +110,7 @@ object TelemetryInsights {
                     durationMs = existing.durationMs + alarmScoreMs,
                     wakeupCount = existing.wakeupCount + alarm.wakeupCount,
                     detail = if (existing.isActiveNow) existing.detail
-                    else "${existing.detail} · ${alarm.wakeupCount} alarms"
+                    else "${existing.detail} · ${alarm.wakeupCount} alarmów"
                 )
             }
         }
@@ -126,7 +126,7 @@ object TelemetryInsights {
                     packageName = null,
                     title = src.name,
                     category = "Kernel",
-                    detail = "${src.wakeupCount} kernel wakeups · ${src.eventCount} events",
+                    detail = "${src.wakeupCount} wybudzeń jądra · ${src.eventCount} zdarzeń",
                     durationMs = src.totalTimeMs,
                     wakeupCount = src.wakeupCount.toInt().coerceAtLeast(0),
                     isActiveNow = src.isActive,
@@ -152,7 +152,7 @@ object TelemetryInsights {
             .take(7)
 
         if (dischargeCycles.isEmpty() && chargeCycles.isEmpty()) {
-            return CycleDrainSummary(statusLabel = "Collecting cycles")
+            return CycleDrainSummary(statusLabel = "Zbieranie cykli")
         }
 
         val totalScreenOnMs = dischargeCycles.sumOf { it.screenOnMs }
@@ -206,12 +206,12 @@ object TelemetryInsights {
         } else 0.0
 
         val statusLabel = when {
-            dischargeCycles.isEmpty() -> "Collecting discharge cycles"
+            dischargeCycles.isEmpty() -> "Zbieranie cykli rozładowania"
             avgIdleRate > 2.5 || (totalScreenOffMs > 600_000L && deepSleepRatioPct < 65.0) ->
-                "High idle drain"
+                "High: Wysoki pobór w spoczynku"
             avgIdleRate > 1.3 || (totalScreenOffMs > 600_000L && deepSleepRatioPct < 80.0) ->
-                "Moderate idle"
-            else -> "Optimal sleep"
+                "Moderate: Średni pobór"
+            else -> "Optymalny sen"
         }
 
         return CycleDrainSummary(
@@ -231,12 +231,12 @@ object TelemetryInsights {
     fun rateChargerSpeed(liveWatts: Double, maxNegotiatedWatts: Double): String {
         val peak = maxOf(liveWatts, maxNegotiatedWatts)
         return when {
-            peak >= 40.0 -> "Ultra Fast"
-            peak >= 22.0 -> "Super Fast"
-            peak >= 14.0 -> "Fast Charge"
-            peak >= 7.5 -> "Standard"
-            peak > 0.5 -> "Slow / Weak Cable"
-            else -> "Idle / Paused"
+            peak >= 40.0 -> "Ultra szybkie"
+            peak >= 22.0 -> "Super szybkie"
+            peak >= 14.0 -> "Szybkie ładowanie"
+            peak >= 7.5 -> "Standardowe"
+            peak > 0.5 -> "Wolne / słaby kabel"
+            else -> "Bezczynne / wstrzymane"
         }
     }
 
@@ -244,7 +244,7 @@ object TelemetryInsights {
         return if (info.negotiatedMaxVoltageMv > 0 && info.negotiatedMaxCurrentMa > 0) {
             String.format(
                 Locale.US,
-                "%.1f V × %.2f A (%.1f W max)",
+                "%.1f V × %.2f A (%.1f W maks.)",
                 info.negotiatedMaxVoltageMv / 1000.0,
                 info.negotiatedMaxCurrentMa / 1000.0,
                 info.negotiatedMaxWatts
@@ -252,12 +252,12 @@ object TelemetryInsights {
         } else if (info.inputVoltageMv > 0 && info.inputCurrentMa > 0) {
             String.format(
                 Locale.US,
-                "In %.2f V × %.2f A",
+                "Wej. %.2f V × %.2f A",
                 info.inputVoltageMv / 1000.0,
                 info.inputCurrentMa / 1000.0
             )
         } else {
-            "Negotiated limit not exposed by kernel"
+            "Limit negocjowany nie jest udostępniany przez jądro"
         }
     }
 }
