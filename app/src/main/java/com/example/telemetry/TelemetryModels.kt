@@ -35,7 +35,7 @@ data class BatterySnapshot(
     val timestampMs: Long = System.currentTimeMillis(),
     val levelPercent: Int = 0,
     val isCharging: Boolean = false,
-    val statusLabel: String = "Unknown",
+    val statusLabel: String = "Nieznany",
     val pluggedSource: String = "Battery",
     val currentMa: Double = 0.0,
     val averageCurrentMa: Double = 0.0,
@@ -47,13 +47,13 @@ data class BatterySnapshot(
     val fullChargeCapacityMah: Int? = null,
     val healthPercent: Int? = null,
     val cycleCount: Int? = null,
-    val healthLabel: String = "Good",
+    val healthLabel: String = "Dobra",
     val technology: String = "Li-ion",
     val chargeTimeRemainingMs: Long? = null,
     val estimatedDrainRemainingMs: Long? = null,
     val isScreenOn: Boolean = true,
     val isPowerSaveMode: Boolean = false,
-    val thermalStatusLabel: String = "Nominal",
+    val thermalStatusLabel: String = "Normalny",
     // Device Time & Sleep Breakdown
     val totalTimeMs: Long = 0L,
     val screenOnTimeMs: Long = 0L,
@@ -143,12 +143,12 @@ data class AlarmWakeupStat(
 )
 
 enum class AlertType(val label: String) {
-    THERMAL("Thermal Limit"),
-    HIGH_DRAIN("High Drain"),
-    CHARGE_TARGET("Charge Target"),
-    FULL_CHARGE("Full Charge"),
-    LOW_BATTERY("Low Battery"),
-    CHARGER_UNPLUGGED("Charger Unplugged")
+    THERMAL("Limit temperatury"),
+    HIGH_DRAIN("Wysoki pobór"),
+    CHARGE_TARGET("Cel ładowania"),
+    FULL_CHARGE("Pełne naładowanie"),
+    LOW_BATTERY("Niski poziom baterii"),
+    CHARGER_UNPLUGGED("Odłączono ładowarkę")
 }
 
 data class TelemetryAlertEvent(
@@ -161,9 +161,9 @@ data class TelemetryAlertEvent(
 )
 
 enum class SessionFilterMode(val label: String) {
-    ALL("All"),
-    CHARGING("Charging"),
-    DISCHARGING("Discharging")
+    ALL("Wszystkie"),
+    CHARGING("Ładowanie"),
+    DISCHARGING("Rozładowywanie")
 }
 
 data class ChargingControlState(
@@ -177,7 +177,7 @@ data class ChargingControlState(
 )
 
 data class ChargerProtocolInfo(
-    val protocolName: String = "Not Connected",
+    val protocolName: String = "Nie podłączono",
     val usbTypeRaw: String = "",
     val isFastCharging: Boolean = false,
     val negotiatedMaxVoltageMv: Int = 0,
@@ -210,7 +210,7 @@ data class CycleDrainSummary(
     val avgPeakChargeWatts: Double = 0.0,
     val totalScreenOnMs: Long = 0L,
     val totalScreenOffMs: Long = 0L,
-    val statusLabel: String = "Collecting cycles"
+    val statusLabel: String = "Zbieranie cykli"
 )
 
 data class KernelSnapshot(
@@ -288,16 +288,16 @@ enum class TelemetryTimeframe(val label: String, val durationMs: Long) {
 }
 
 enum class AppFilterMode(val label: String) {
-    ALL("All"),
-    FOREGROUND("Screen On"),
-    BACKGROUND("Background"),
-    WAKELOCKS("Wakelocks")
+    ALL("Wszystkie"),
+    FOREGROUND("Ekran włączony"),
+    BACKGROUND("W tle"),
+    WAKELOCKS("Wakelocki")
 }
 
 enum class AppSortMode(val label: String) {
     POWER("mAh / %"),
-    FOREGROUND("Screen On"),
-    BACKGROUND("Background"),
-    WAKELOCKS("Wakelocks"),
-    NETWORK("Network")
+    FOREGROUND("Ekran włączony"),
+    BACKGROUND("W tle"),
+    WAKELOCKS("Wakelocki"),
+    NETWORK("Sieć")
 }
