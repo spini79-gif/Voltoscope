@@ -97,12 +97,11 @@ object AlertMonitor {
                 type = AlertType.THERMAL,
                 now = now,
                 notificationId = 5101,
-                title = "Battery Thermal Alert (${String.format(Locale.US, "%.1f°C", snapshot.temperatureC)})",
+                title = "Alert temperatury baterii (${String.format(Locale.US, "%.1f°C", snapshot.temperatureC)})",
                 message = String.format(
                     Locale.US,
-                    "Cell temperature exceeded %.1f°C limit while %s (%.2f W, %.3f V).",
+                    "Temperatura ogniwa przekroczyła limit %.1f°C (%.2f W, %.3f V).",
                     settings.thermalThresholdC,
-                    snapshot.statusLabel.lowercase(Locale.US),
                     snapshot.powerWatts,
                     snapshot.volts
                 ),
@@ -120,10 +119,10 @@ object AlertMonitor {
                 type = AlertType.HIGH_DRAIN,
                 now = now,
                 notificationId = 5102,
-                title = "High Battery Drain (${String.format(Locale.US, "%.0f mA", dischargeMa)})",
+                title = "Wysoki pobór energii (${String.format(Locale.US, "%.0f mA", dischargeMa)})",
                 message = String.format(
                     Locale.US,
-                    "Discharge draw %.3f A (%.2f W) exceeded %.0f mA threshold.",
+                    "Pobór podczas rozładowywania %.3f A (%.2f W) przekroczył próg %.0f mA.",
                     abs(snapshot.amps),
                     abs(snapshot.powerWatts),
                     settings.highDrainThresholdMa
@@ -145,8 +144,8 @@ object AlertMonitor {
                 type = AlertType.CHARGE_TARGET,
                 now = now,
                 notificationId = 5103,
-                title = "Charge Target Reached (${snapshot.levelPercent}%)",
-                message = "Reached your ${settings.chargeTargetPercent}% unplug target (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Unplug now to reduce cell wear.",
+                title = "Osiągnięto cel ładowania (${snapshot.levelPercent}%)",
+                message = "Osiągnięto ustawiony cel ${settings.chargeTargetPercent}% (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Odłącz ładowarkę, aby ograniczyć zużycie ogniwa.",
                 isCritical = false
             )
         }
@@ -163,8 +162,8 @@ object AlertMonitor {
                 type = AlertType.FULL_CHARGE,
                 now = now,
                 notificationId = 5104,
-                title = "Battery Fully Charged (100%)",
-                message = "Charging complete (${String.format(Locale.US, "%.3f V · %.1f°C", snapshot.volts, snapshot.temperatureC)}). Ready to unplug.",
+                title = "Bateria w pełni naładowana (100%)",
+                message = "Ładowanie zakończone (${String.format(Locale.US, "%.3f V · %.1f°C", snapshot.volts, snapshot.temperatureC)}). Można odłączyć zasilacz.",
                 isCritical = false
             )
         }
@@ -181,8 +180,8 @@ object AlertMonitor {
                 type = AlertType.LOW_BATTERY,
                 now = now,
                 notificationId = 5105,
-                title = "Low Battery (${snapshot.levelPercent}%)",
-                message = "Battery reached your ${settings.lowBatteryThresholdPercent}% low milestone (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Plug in soon.",
+                title = "Niski poziom baterii (${snapshot.levelPercent}%)",
+                message = "Poziom baterii osiągnął próg ${settings.lowBatteryThresholdPercent}% (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Podłącz ładowarkę.",
                 isCritical = snapshot.levelPercent <= 10
             )
         }
@@ -224,14 +223,14 @@ object AlertMonitor {
         if (settings.unplugAlertOnlyBelowTarget && !unpluggedEarly) return
 
         val title = if (unpluggedEarly) {
-            "Charger Unplugged Early (${snapshot.levelPercent}%)"
+            "Przedwczesne odłączenie ładowarki (${snapshot.levelPercent}%)"
         } else {
-            "Charger Disconnected (${snapshot.levelPercent}%)"
+            "Odłączono ładowarkę (${snapshot.levelPercent}%)"
         }
         val message = if (unpluggedEarly) {
-            "Power lost before reaching $expectedTarget% (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Check cable or adapter."
+            "Utracono zasilanie przed osiągnięciem $expectedTarget% (${String.format(Locale.US, "%.3f V", snapshot.volts)}). Sprawdź kabel lub ładowarkę."
         } else {
-            "Charger unplugged at ${snapshot.levelPercent}% (${String.format(Locale.US, "%.3f V", snapshot.volts)})."
+            "Odłączono ładowarkę przy poziomie ${snapshot.levelPercent}% (${String.format(Locale.US, "%.3f V", snapshot.volts)})."
         }
 
         dispatchAlert(
@@ -263,8 +262,8 @@ object AlertMonitor {
             type = AlertType.CHARGE_TARGET,
             now = now,
             notificationId = 5109,
-            title = "VoltScope Milestone Test (${snapshot.levelPercent}%)",
-            message = "Previewing ${settings.alertFeedbackMode.label} alert feedback.",
+            title = "Test alertu VoltScope (${snapshot.levelPercent}%)",
+            message = "Podgląd powiadomienia: ${settings.alertFeedbackMode.label}.",
             isCritical = false,
             bypassQuietCheck = false
         )
@@ -437,10 +436,10 @@ object AlertMonitor {
             runCatching { nm.deleteNotificationChannel(LEGACY_ALERT_CHANNEL_ID) }
             val channel = NotificationChannel(
                 ALERT_CHANNEL_ID,
-                "Battery Milestones & Alerts",
+                "Progi i alerty baterii",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Heads-up alerts for battery milestones, charger unplug events, heat, and drain."
+                description = "Powiadomienia o progach naładowania, odłączeniu ładowarki, przegrzaniu i wysokim poborze prądu."
                 // Sound & custom vibration patterns are managed directly by AlertMonitor according to user mode
                 setSound(null, null)
                 enableVibration(false)
