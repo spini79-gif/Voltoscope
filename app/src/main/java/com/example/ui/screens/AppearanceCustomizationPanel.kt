@@ -87,7 +87,7 @@ fun PopularThemesAndModeCard(
 
     TelemetryCard(modifier = modifier) {
         SectionHeader(
-            title = "Popular Themes",
+            title = "Popularne motywy",
             subtitle = "${settings.popularTheme.label} • ${settings.themeMode.label}",
             icon = Icons.Filled.AutoAwesome,
             accentColor = sem.pillAccent
@@ -96,7 +96,7 @@ fun PopularThemesAndModeCard(
 
         // Follow system / Light / Dark
         SegmentedPillBar(
-            options = listOf("Follow system", "Light", "Dark"),
+            options = listOf("Systemowy", "Jasny", "Ciemny"),
             selectedIndex = selectedThemeIdx,
             onSelect = { idx ->
                 themeModes.getOrNull(idx)?.let { onSelectThemeMode(it) }
@@ -198,7 +198,7 @@ fun PopularThemesAndModeCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Check,
-                                    contentDescription = "Selected theme",
+                                    contentDescription = "Wybrany motyw",
                                     tint = sem.onPillAccent,
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -220,13 +220,13 @@ fun PopularThemesAndModeCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Pure black AMOLED canvas",
+                        text = "Czysta czerń AMOLED",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Forces true #000000 background on any dark theme to save OLED power",
+                        text = "Wymusza prawdziwe czarne tło #000000 w każdym ciemnym motywie, aby oszczędzać energię ekranu OLED",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -262,8 +262,8 @@ fun AccentAndSurfaceCard(
 
     TelemetryCard(modifier = modifier) {
         SectionHeader(
-            title = "Accent & Card Styling",
-            subtitle = "${settings.accentPreset.label} accent • ${settings.cardCornerStyle.label} • ${settings.surfaceStyle.label}",
+            title = "Akcent i styl kart",
+            subtitle = "Akcent ${settings.accentPreset.label} • ${settings.cardCornerStyle.label} • ${settings.surfaceStyle.label}",
             icon = Icons.Filled.Palette,
             accentColor = sem.pillAccent
         )
@@ -288,7 +288,7 @@ fun AccentAndSurfaceCard(
                                 .clip(RoundedCornerShape(14.dp))
                                 .clickable { onSelectAccentPreset(preset) }
                                 .padding(vertical = 4.dp, horizontal = 2.dp)
-                                .semantics { contentDescription = "Accent color ${preset.label}" }
+                                .semantics { contentDescription = "Kolor akcentu ${preset.label}" }
                                 .testTag("accent_color_${preset.name.lowercase()}")
                         ) {
                             Box(
@@ -311,7 +311,7 @@ fun AccentAndSurfaceCard(
                                     if (isSelected) {
                                         Icon(
                                             imageVector = Icons.Filled.Check,
-                                            contentDescription = "Selected",
+                                            contentDescription = "Wybrano",
                                             tint = if (swatchColor.red * 0.299f + swatchColor.green * 0.587f + swatchColor.blue * 0.114f > 0.55f) {
                                                 Color(0xFF101218)
                                             } else {
@@ -351,7 +351,7 @@ fun AccentAndSurfaceCard(
                 modifier = Modifier.size(18.dp)
             )
             Text(
-                text = "Card corner radius",
+                text = "Zaokrąglenie rogów kart",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -366,7 +366,7 @@ fun AccentAndSurfaceCard(
 
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "Card surface style",
+            text = "Styl powierzchni kart",
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -393,8 +393,8 @@ fun TypographyAndAppFontSizeCard(
 
     TelemetryCard(modifier = modifier) {
         SectionHeader(
-            title = "App Typography & Size",
-            subtitle = "${settings.fontType.label} • $scalePercent% text scale",
+            title = "Typografia i rozmiar czcionki",
+            subtitle = "${settings.fontType.label} • skala tekstu $scalePercent%",
             icon = Icons.Filled.FormatSize,
             accentColor = sem.pillAccent
         )
@@ -446,7 +446,7 @@ fun TypographyAndAppFontSizeCard(
                                     if (isSelected) {
                                         Icon(
                                             imageVector = Icons.Filled.Check,
-                                            contentDescription = "Selected font",
+                                            contentDescription = "Wybrana czcionka",
                                             tint = sem.pillAccent,
                                             modifier = Modifier.size(16.dp)
                                         )
@@ -485,7 +485,7 @@ fun TypographyAndAppFontSizeCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "App font size",
+                text = "Rozmiar czcionki w aplikacji",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -503,7 +503,7 @@ fun TypographyAndAppFontSizeCard(
                         onClick = { onSelectAppFontScale(1.0f) },
                         modifier = Modifier.testTag("reset_app_font_scale_button")
                     ) {
-                        Text("Reset", style = MaterialTheme.typography.labelMedium)
+                        Text("Resetuj", style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
@@ -523,7 +523,7 @@ fun TypographyAndAppFontSizeCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Remove,
-                    contentDescription = "Decrease app font size",
+                    contentDescription = "Zmniejsz czcionkę w aplikacji",
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -552,7 +552,7 @@ fun TypographyAndAppFontSizeCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = "Increase app font size",
+                    contentDescription = "Zwiększ czcionkę w aplikacji",
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
