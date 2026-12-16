@@ -77,29 +77,29 @@ fun BatteryHealthScreen(
 
     val (ratingLabel, ratingColor, ratingDesc) = when {
         healthPct == null -> Triple(
-            "Estimating",
+            "Szacowanie",
             sem.cyan,
-            "Waiting for enough fuel-gauge capacity data from the battery controller."
+            "Oczekiwanie na wystarczającą liczbę danych o pojemności z kontrolera baterii."
         )
         healthPct >= 90 -> Triple(
-            "Excellent",
+            "Doskonała",
             sem.emerald,
-            "Your battery retains nearly its full original factory capacity with minimal chemical wear."
+            "Bateria zachowuje niemal pełną oryginalną pojemność fabryczną przy minimalnym zużyciu chemicznym."
         )
         healthPct >= 80 -> Triple(
-            "Good",
+            "Dobra",
             sem.cyan,
-            "Normal aging for a lithium-ion cell. Peak voltage and daily runtime remain healthy."
+            "Normalne zużycie dla ogniwa litowo-jonowego. Napięcie szczytowe i czas pracy pozostają w normie."
         )
         healthPct >= 70 -> Triple(
-            "Fair",
+            "Przeciętna",
             sem.amber,
-            "Noticeable capacity loss compared to factory specs. Shorter screen-on time is expected."
+            "Zauważalny spadek pojemności względem specyfikacji fabrycznej. Czas pracy na ekranie może być krótszy."
         )
         else -> Triple(
-            "Degraded",
+            "Zdegradowana",
             sem.crimson,
-            "Significant cell wear detected. Battery replacement is recommended for reliable runtime."
+            "Wykryto znaczne zużycie ogniwa. Zalecana wymiana baterii w celu przywrócenia pełnego czasu pracy."
         )
     }
 
@@ -139,7 +139,7 @@ fun BatteryHealthScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     SectionHeader(
-                        title = "Battery Health",
+                        title = "Kondycja baterii",
                         subtitle = dataSourceLabel,
                         icon = Icons.Filled.Favorite,
                         accentColor = ratingColor,
@@ -151,7 +151,7 @@ fun BatteryHealthScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Refresh,
-                            contentDescription = "Refresh battery health stats",
+                            contentDescription = "Odśwież statystyki kondycji baterii",
                             tint = sem.cyan
                         )
                     }
@@ -199,7 +199,7 @@ fun BatteryHealthScreen(
                                 color = ratingColor
                             )
                             StatusPillBadge(
-                                label = snap.cycleCount?.let { "$it cycles" } ?: "Live read",
+                                label = snap.cycleCount?.let { "$it cykli" } ?: "Odczyt na żywo",
                                 color = ratingColor
                             )
                         }
@@ -221,12 +221,12 @@ fun BatteryHealthScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Measured full: ${fullMah?.let { "$it mAh" } ?: "N/A"}",
+                            text = "Zmierzona pełna: ${fullMah?.let { "$it mAh" } ?: "Brak"}",
                             style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Design: ${designMah?.let { "$it mAh" } ?: "N/A"}",
+                            text = "Fabryczna: ${designMah?.let { "$it mAh" } ?: "Brak"}",
                             style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -248,7 +248,7 @@ fun BatteryHealthScreen(
                     }
                     if (wearMah != null && wearPct != null) {
                         Text(
-                            text = "Estimated wear: -$wearMah mAh (-$wearPct% from factory capacity)",
+                            text = "Szacowane zużycie: -$wearMah mAh (-$wearPct% względem pojemności fabrycznej)",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -272,52 +272,52 @@ fun BatteryHealthScreen(
         item(key = "health_detailed_specs") {
             TelemetryCard {
                 SectionHeader(
-                    title = "Detailed Battery Telemetry",
-                    subtitle = "Live hardware metrics read from your device",
+                    title = "Szczegółowa telemetria baterii",
+                    subtitle = "Parametry sprzętowe odczytane na żywo z urządzenia",
                     icon = Icons.Filled.BatteryChargingFull,
                     accentColor = sem.cyan
                 )
                 Spacer(modifier = Modifier.height(12.dp))
 
-                HealthSpecRow("Android Health Status", snap.healthLabel, ratingColor)
+                HealthSpecRow("Status kondycji Androida", snap.healthLabel, ratingColor)
                 HealthSpecDivider(sem.border)
-                HealthSpecRow("Battery Chemistry", snap.technology, MaterialTheme.colorScheme.onSurface)
+                HealthSpecRow("Technologia ogniwa", snap.technology, MaterialTheme.colorScheme.onSurface)
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Design Capacity",
-                    designMah?.let { "$it mAh" } ?: "Unavailable",
+                    "Pojemność fabryczna",
+                    designMah?.let { "$it mAh" } ?: "Niedostępna",
                     MaterialTheme.colorScheme.onSurface
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Measured Full Capacity",
-                    fullMah?.let { "$it mAh" } ?: "Unavailable",
+                    "Zmierzona pełna pojemność",
+                    fullMah?.let { "$it mAh" } ?: "Niedostępna",
                     sem.emerald
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Current Charge Stored",
+                    "Aktualnie zgromadzony ładunek",
                     if (snap.chargeCounterMah > 0.0) {
                         val whStr = storedWh?.let { String.format(Locale.US, " (%.2f Wh)", it) }.orEmpty()
                         "${snap.chargeCounterMah.roundToInt()} mAh$whStr"
-                    } else "Unavailable",
+                    } else "Niedostępny",
                     sem.cyan
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Charge Cycle Count",
-                    snap.cycleCount?.let { "$it cycles" } ?: "Not exposed by kernel",
+                    "Liczba cykli ładowania",
+                    snap.cycleCount?.let { "$it cykli" } ?: "Nieudostępniana przez jądro",
                     MaterialTheme.colorScheme.onSurface
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Live Voltage",
+                    "Napięcie na żywo",
                     String.format(Locale.US, "%.3f V (%d mV)", snap.volts, snap.voltageMv),
                     MaterialTheme.colorScheme.onSurface
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Live Current & Power",
+                    "Natężenie i moc na żywo",
                     String.format(
                         Locale.US,
                         "%s%.0f mA · %.2f W",
@@ -329,19 +329,19 @@ fun BatteryHealthScreen(
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Temperature & Thermal",
+                    "Temperatura i stan termiczny",
                     String.format(Locale.US, "%.1f °C (%s)", snap.temperatureC, snap.thermalStatusLabel),
                     if (snap.temperatureC >= 40.0) sem.crimson else sem.amber
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Power Source & State",
+                    "Źródło zasilania i stan",
                     "${snap.pluggedSource} · ${snap.statusLabel} (${snap.levelPercent}%)",
                     MaterialTheme.colorScheme.onSurface
                 )
                 HealthSpecDivider(sem.border)
                 HealthSpecRow(
-                    "Telemetry Source",
+                    "Źródło telemetrii",
                     dataSourceLabel,
                     if (snap.fromRootSysfs) sem.emerald else sem.cyan
                 )
@@ -352,22 +352,22 @@ fun BatteryHealthScreen(
         item(key = "health_explainer_card") {
             TelemetryCard {
                 SectionHeader(
-                    title = "What Battery Health Means",
-                    subtitle = "How lithium-ion wear is measured on Android",
+                    title = "Co oznacza kondycja baterii",
+                    subtitle = "Jak mierzone jest zużycie ogniwa litowo-jonowego w Androidzie",
                     icon = Icons.Filled.Info,
                     accentColor = sem.pillAccent
                 )
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Battery health compares how much energy your battery can still hold at a full 100% charge against its original factory design capacity:",
+                    text = "Kondycja baterii porównuje ilość energii, jaką akumulator może zgromadzić przy pełnym naładowaniu do 100%, z jego oryginalną pojemnością fabryczną:",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(10.dp))
 
                 SoftAccentPill(
-                    text = "Health % = (Measured Full mAh ÷ Design mAh) × 100",
+                    text = "Kondycja % = (Zmierzona pełna mAh ÷ Fabryczna mAh) × 100",
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -375,9 +375,9 @@ fun BatteryHealthScreen(
 
                 Text(
                     text = if (snap.fromRootSysfs) {
-                        "Root active: VoltScope reads charge_full and charge_full_design directly from your phone's kernel fuel-gauge controller (/sys/class/power_supply/battery), giving the most accurate hardware wear reading."
+                        "Root aktywny: VoltScope odczytuje wartości charge_full oraz charge_full_design bezpośrednio z kontrolera baterii w jądrze systemu (/sys/class/power_supply/battery), zapewniając najdokładniejszy pomiar zużycia."
                     } else {
-                        "Standard mode: VoltScope calculates full capacity from Android's BatteryManager hardware charge counter (CHARGE_COUNTER ÷ level %) against your device's PowerProfile design capacity. Grant root in System for direct fuel-gauge readings."
+                        "Tryb standardowy: VoltScope oblicza pełną pojemność na podstawie licznika ładunku Android BatteryManager (CHARGE_COUNTER ÷ poziom %) względem pojemności z profilu PowerProfile. Przyznaj dostęp root w Ustawieniach, aby odczytywać dane bezpośrednio z kontrolera."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -388,7 +388,7 @@ fun BatteryHealthScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Health Rating Guide",
+                    text = "Skala oceny kondycji",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -396,10 +396,10 @@ fun BatteryHealthScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HealthTierRow("90% – 100%", "Excellent — Near factory capacity", sem.emerald)
-                    HealthTierRow("80% – 89%", "Good — Normal everyday chemical aging", sem.cyan)
-                    HealthTierRow("70% – 79%", "Fair — Noticeably shorter battery life", sem.amber)
-                    HealthTierRow("Below 70%", "Degraded — Consider battery replacement", sem.crimson)
+                    HealthTierRow("90% – 100%", "Doskonała — bliska pojemności fabrycznej", sem.emerald)
+                    HealthTierRow("80% – 89%", "Dobra — normalne codzienne starzenie ogniwa", sem.cyan)
+                    HealthTierRow("70% – 79%", "Przeciętna — zauważalnie krótszy czas pracy", sem.amber)
+                    HealthTierRow("Poniżej 70%", "Zdegradowana — zalecana wymiana baterii", sem.crimson)
                 }
             }
         }
@@ -408,16 +408,16 @@ fun BatteryHealthScreen(
         item(key = "health_care_tips") {
             TelemetryCard {
                 SectionHeader(
-                    title = "Preserving Battery Lifespan",
-                    subtitle = "Practical habits that slow chemical degradation",
+                    title = "Ochrona żywotności baterii",
+                    subtitle = "Praktyczne nawyki spowalniające degradację chemiczną",
                     icon = Icons.Filled.Shield,
                     accentColor = sem.emerald
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HealthTipItem("Avoid sustained heat above 40 °C while charging or gaming — heat accelerates cathode wear fastest.")
-                    HealthTipItem("Keeping daily charge levels mostly between 20% and 80% significantly reduces cycle stress.")
-                    HealthTipItem("Use VoltScope's Charge Target & Thermal alerts (top-right bell) to get warned before heat or 100% saturation builds up.")
+                    HealthTipItem("Unikaj długotrwałego przegrzewania powyżej 40 °C podczas ładowania lub grania — wysoka temperatura najszybciej zużywa katodę ogniwa.")
+                    HealthTipItem("Utrzymywanie codziennego poziomu naładowania głównie w zakresie 20%–80% znacząco zmniejsza obciążenie cykli ładowania.")
+                    HealthTipItem("Korzystaj z alertów celu ładowania i temperatury VoltScope (dzwonek w prawym górnym rogu), aby otrzymywać ostrzeżenia przed przegrzaniem lub przeładowaniem do 100%.")
                 }
             }
         }
@@ -427,8 +427,8 @@ fun BatteryHealthScreen(
             item(key = "health_fuel_gauge_sysfs") {
                 TelemetryCard {
                     SectionHeader(
-                        title = "Fuel-Gauge Hardware Registers",
-                        subtitle = "${batterySysfsNodes.size} raw battery controller nodes",
+                        title = "Rejestry sprzętowe kontrolera baterii",
+                        subtitle = "Surowe węzły kontrolera baterii: ${batterySysfsNodes.size}",
                         icon = Icons.Filled.DeveloperBoard,
                         accentColor = sem.violet
                     )
