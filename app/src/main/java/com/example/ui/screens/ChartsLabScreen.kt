@@ -94,7 +94,7 @@ fun ChartsLabScreen(
         // Unified Analytics switcher: Sessions | Diagnostics
         item(key = "analytics_segment_switcher") {
             SegmentedPillBar(
-                options = listOf("Sessions (${sessionHistory.size})", "Diagnostics"),
+                options = listOf("Sesje (${sessionHistory.size})", "Diagnostyka"),
                 selectedIndex = selectedSection,
                 onSelect = onSelectAnalyticsSection,
                 testTagPrefix = "analytics_segment"
@@ -138,7 +138,7 @@ fun ChartsLabScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Filled.DeleteSweep,
-                                        contentDescription = "Clear saved sessions",
+                                        contentDescription = "Wyczyść zapisane sesje",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
@@ -182,13 +182,13 @@ fun ChartsLabScreen(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "No saved sessions yet",
+                                    text = "Brak zapisanych sesji",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Sessions are checkpointed automatically across restarts and archived whenever you plug in or unplug.",
+                                    text = "Sesje są automatycznie zapisywane między ponownymi uruchomieniami i archiwizowane po podłączeniu lub odłączeniu ładowarki.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -247,14 +247,14 @@ private fun ActiveSessionCard(
         ) {
             StatusPillBadge(
                 label = if (session.isCharging) {
-                    "LIVE • Charging • ${session.pluggedSource}"
+                    "NA ŻYWO • Ładowanie • ${session.pluggedSource}"
                 } else {
-                    "LIVE • Discharging"
+                    "NA ŻYWO • Rozładowywanie"
                 },
                 color = accent
             )
             Text(
-                text = "${FormatUtils.formatDateTimeShort(session.startTimeMs)} – Now",
+                text = "${FormatUtils.formatDateTimeShort(session.startTimeMs)} – Teraz",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -285,7 +285,7 @@ private fun ActiveSessionCard(
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = String.format(Locale.US, "Peak %.2f W", session.peakPowerWatts),
+                    text = String.format(Locale.US, "Szczyt %.2f W", session.peakPowerWatts),
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontFamily = JetBrainsMonoFamily,
                         fontWeight = FontWeight.SemiBold
@@ -295,7 +295,7 @@ private fun ActiveSessionCard(
                 Text(
                     text = String.format(
                         Locale.US,
-                        "%.2f A • Max %.1f°C",
+                        "%.2f A • Maks. %.1f°C",
                         session.peakAmps,
                         session.maxTempC
                     ),
@@ -317,10 +317,10 @@ private fun ActiveSessionCard(
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            SessionTimeCol("Total", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
-            SessionTimeCol("Screen On", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
-            SessionTimeCol("Screen Off", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
-            SessionTimeCol("Deep Sleep", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
+            SessionTimeCol("Razem", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
+            SessionTimeCol("Ekran wł.", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
+            SessionTimeCol("Ekran wył.", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
+            SessionTimeCol("Głęboki sen", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
         }
 
         Spacer(modifier = Modifier.height(6.dp))
@@ -335,13 +335,13 @@ private fun ActiveSessionCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.BookmarkAdd,
-                    contentDescription = "Save current session to history",
+                    contentDescription = "Zapisz bieżącą sesję w historii",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.size(4.dp))
                 Text(
-                    text = "Save now",
+                    text = "Zapisz teraz",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -355,7 +355,7 @@ private fun ActiveSessionCard(
                 )
                 Spacer(modifier = Modifier.size(4.dp))
                 Text(
-                    text = "Tap for live graph",
+                    text = "Dotknij, aby zobaczyć wykres na żywo",
                     style = MaterialTheme.typography.labelSmall,
                     color = accent
                 )
@@ -387,9 +387,9 @@ private fun SessionHistoryCard(
         ) {
             StatusPillBadge(
                 label = if (session.isCharging) {
-                    "Charging • ${session.pluggedSource}"
+                    "Ładowanie • ${session.pluggedSource}"
                 } else {
-                    "Discharging"
+                    "Rozładowywanie"
                 },
                 color = accent
             )
@@ -405,7 +405,7 @@ private fun SessionHistoryCard(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
-                        contentDescription = "Delete session",
+                        contentDescription = "Usuń sesję",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(16.dp)
                     )
@@ -438,7 +438,7 @@ private fun SessionHistoryCard(
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = String.format(Locale.US, "Peak %.2f W", session.peakPowerWatts),
+                    text = String.format(Locale.US, "Szczyt %.2f W", session.peakPowerWatts),
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontFamily = JetBrainsMonoFamily,
                         fontWeight = FontWeight.SemiBold
@@ -448,7 +448,7 @@ private fun SessionHistoryCard(
                 Text(
                     text = String.format(
                         Locale.US,
-                        "%.2f A • Max %.1f°C",
+                        "%.2f A • Maks. %.1f°C",
                         session.peakAmps,
                         session.maxTempC
                     ),
@@ -470,10 +470,10 @@ private fun SessionHistoryCard(
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            SessionTimeCol("Total", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
-            SessionTimeCol("Screen On", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
-            SessionTimeCol("Screen Off", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
-            SessionTimeCol("Deep Sleep", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
+            SessionTimeCol("Razem", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
+            SessionTimeCol("Ekran wł.", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
+            SessionTimeCol("Ekran wył.", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
+            SessionTimeCol("Głęboki sen", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -490,7 +490,7 @@ private fun SessionHistoryCard(
             )
             Spacer(modifier = Modifier.size(4.dp))
             Text(
-                text = "Tap for detailed graph",
+                text = "Dotknij, aby zobaczyć szczegółowy wykres",
                 style = MaterialTheme.typography.labelSmall,
                 color = accent
             )
