@@ -98,11 +98,11 @@ fun LiveDashboardScreen(
         if (!settings.alertsEnabled) null
         else when {
             snap.temperatureC >= settings.thermalThresholdC ->
-                "Battery warm: ${FormatUtils.formatTemp(snap.temperatureC)} (limit ${settings.thermalThresholdC.toInt()}°C)"
+                "Wysoka temp. baterii: ${FormatUtils.formatTemp(snap.temperatureC)} (limit ${settings.thermalThresholdC.toInt()}°C)"
             !snap.isCharging && abs(snap.currentMa) >= settings.highDrainThresholdMa ->
-                "High drain: ${FormatUtils.formatSignedMa(snap.currentMa)}"
+                "Wysoki pobór prądu: ${FormatUtils.formatSignedMa(snap.currentMa)}"
             settings.chargeTargetEnabled && snap.isCharging && snap.levelPercent >= settings.chargeTargetPercent ->
-                "Charge target reached (${snap.levelPercent}%)"
+                "Osiągnięto cel ładowania (${snap.levelPercent}%)"
             else -> null
         }
     }
@@ -151,7 +151,7 @@ fun LiveDashboardScreen(
         // Optional Active Alert Callout
         if (activeAlertReason != null) {
             item(key = "active_alert_banner") {
-                val isChargeTarget = activeAlertReason.startsWith("Charge")
+                val isChargeTarget = activeAlertReason.startsWith("Osiągnięto")
                 val bannerColor = if (isChargeTarget) sem.emerald else sem.crimson
                 Surface(
                     shape = MaterialTheme.shapes.medium,
@@ -169,7 +169,7 @@ fun LiveDashboardScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.WarningAmber,
-                            contentDescription = "Active alert",
+                            contentDescription = "Aktywny alert",
                             tint = bannerColor,
                             modifier = Modifier.size(18.dp)
                         )
@@ -182,7 +182,7 @@ fun LiveDashboardScreen(
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = "Open alerts",
+                            contentDescription = "Otwórz alerty",
                             tint = bannerColor,
                             modifier = Modifier.size(18.dp)
                         )
@@ -200,13 +200,13 @@ fun LiveDashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Battery info",
+                        text = "Informacje o baterii",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     BentoHeaderPill(
-                        label = if (snap.isCharging) "Charging" else "Discharging",
+                        label = if (snap.isCharging) "Ładowanie" else "Rozładowywanie",
                         icon = Icons.Filled.BatteryChargingFull,
                         showChevron = true,
                         onClick = onOpenChartsTab
@@ -268,7 +268,7 @@ fun LiveDashboardScreen(
                             Text(
                                 text = String.format(
                                     Locale.US,
-                                    "Active %.1f%%/h · Idle %.1f%%/h",
+                                    "Aktywny %.1f%%/h · Spoczynek %.1f%%/h",
                                     snap.activeRatePercentPerHr,
                                     snap.idleRatePercentPerHr
                                 ),
@@ -296,7 +296,7 @@ fun LiveDashboardScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Used",
+                            text = "Zużyto",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -323,7 +323,7 @@ fun LiveDashboardScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Charged",
+                            text = "Naładowano",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -413,7 +413,7 @@ fun LiveDashboardScreen(
                             }
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = if (snap.isCharging) "Full in" else "Remaining",
+                                    text = if (snap.isCharging) "Do pełna" else "Pozostało",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -423,7 +423,7 @@ fun LiveDashboardScreen(
                                         FormatUtils.formatDuration(snap.chargeTimeRemainingMs)
                                     !snap.isCharging && snap.estimatedDrainRemainingMs != null ->
                                         FormatUtils.formatDuration(snap.estimatedDrainRemainingMs)
-                                    else -> "Calculating…"
+                                    else -> "Obliczanie…"
                                 }
                                 Text(
                                     text = etaText,
@@ -444,9 +444,9 @@ fun LiveDashboardScreen(
                     val fullMah = snap.fullChargeCapacityMah ?: 4650
                     val designMah = snap.designCapacityMah ?: 5000
                     val healthRating = when {
-                        healthPct >= 90 -> "Excellent"
-                        healthPct >= 80 -> "Good"
-                        else -> "Fair"
+                        healthPct >= 90 -> "Doskonała"
+                        healthPct >= 80 -> "Dobra"
+                        else -> "Przeciętna"
                     }
 
                     TelemetryCard(
@@ -462,7 +462,7 @@ fun LiveDashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Battery health",
+                                text = "Kondycja baterii",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -472,7 +472,7 @@ fun LiveDashboardScreen(
                             )
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = "View health details",
+                                contentDescription = "Zobacz szczegóły kondycji",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -503,7 +503,7 @@ fun LiveDashboardScreen(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         SoftAccentPill(
-                            text = "$fullMah of $designMah mAh",
+                            text = "$fullMah z $designMah mAh",
                             modifier = Modifier.fillMaxWidth()
                         )
 
@@ -521,7 +521,7 @@ fun LiveDashboardScreen(
                             color = sem.surfaceElevated
                         ) {
                             Text(
-                                text = snap.cycleCount?.let { "$it cycles" } ?: "Estimated",
+                                text = snap.cycleCount?.let { "$it cykli" } ?: "Szacowana",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
@@ -544,7 +544,7 @@ fun LiveDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Current session",
+                            text = "Bieżąca sesja",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -568,7 +568,7 @@ fun LiveDashboardScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = if (snap.isCharging) "Charged" else "Used",
+                        text = if (snap.isCharging) "Naładowano" else "Zużyto",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -597,7 +597,7 @@ fun LiveDashboardScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = if (snap.isCharging) "Charge time" else "Total time",
+                        text = if (snap.isCharging) "Czas ładowania" else "Całkowity czas",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -631,10 +631,10 @@ fun LiveDashboardScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SessionBulletRow("Screen on", FormatUtils.formatDuration(snap.screenOnTimeMs), sem.pillAccent)
-                        SessionBulletRow("Screen off", FormatUtils.formatDuration(snap.screenOffTimeMs), sem.mutedText)
-                        SessionBulletRow("Deep sleep", FormatUtils.formatDuration(snap.deepSleepMs), sem.emerald)
-                        SessionBulletRow("Awake", FormatUtils.formatDuration(snap.awakeScreenOffMs), sem.crimson)
+                        SessionBulletRow("Ekran włączony", FormatUtils.formatDuration(snap.screenOnTimeMs), sem.pillAccent)
+                        SessionBulletRow("Ekran wyłączony", FormatUtils.formatDuration(snap.screenOffTimeMs), sem.mutedText)
+                        SessionBulletRow("Głęboki sen", FormatUtils.formatDuration(snap.deepSleepMs), sem.emerald)
+                        SessionBulletRow("Wybudzony", FormatUtils.formatDuration(snap.awakeScreenOffMs), sem.crimson)
                     }
                 }
             }
@@ -659,7 +659,7 @@ fun LiveDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Electric current",
+                            text = "Natężenie prądu",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -668,7 +668,7 @@ fun LiveDashboardScreen(
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = "Open sessions",
+                            contentDescription = "Otwórz sesje",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
                         )
@@ -714,7 +714,7 @@ fun LiveDashboardScreen(
                     Text(
                         text = String.format(
                             Locale.US,
-                            "Avg %.0f mA · %.2f A",
+                            "Śr. %.0f mA · %.2f A",
                             abs(snap.averageCurrentMa),
                             abs(snap.amps)
                         ),
@@ -738,7 +738,7 @@ fun LiveDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Battery temp",
+                            text = "Temp. baterii",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -747,7 +747,7 @@ fun LiveDashboardScreen(
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = "Open thermal alerts",
+                            contentDescription = "Otwórz alerty termiczne",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
                         )
@@ -778,7 +778,7 @@ fun LiveDashboardScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = String.format(Locale.US, "Max %.1f° · Min %.1f°", maxTemp, minTemp),
+                        text = String.format(Locale.US, "Maks. %.1f° · Min. %.1f°", maxTemp, minTemp),
                         style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFamily),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -786,7 +786,7 @@ fun LiveDashboardScreen(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Thermal: ${snap.thermalStatusLabel}",
+                        text = "Stan term.: ${snap.thermalStatusLabel}",
                         style = MaterialTheme.typography.labelSmall,
                         color = sem.mutedText,
                         maxLines = 1,
@@ -806,7 +806,7 @@ fun LiveDashboardScreen(
                 ) {
                     Column {
                         Text(
-                            text = "App usage",
+                            text = "Zużycie przez aplikacje",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -836,7 +836,7 @@ fun LiveDashboardScreen(
                         )
                     }
                     BentoHeaderPill(
-                        label = "Current session",
+                        label = "Bieżąca sesja",
                         icon = Icons.Outlined.Schedule,
                         showChevron = true,
                         onClick = onOpenAppsTab,
@@ -848,7 +848,7 @@ fun LiveDashboardScreen(
 
                 if (topApps.isEmpty()) {
                     Text(
-                        text = "Open the Apps tab to grant Usage Access or inspect per-app battery drain.",
+                        text = "Otwórz zakładkę Aplikacje, aby przyznać dostęp do danych użycia lub sprawdzić zużycie energii przez poszczególne aplikacje.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -940,14 +940,14 @@ fun LiveDashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Wakelocks & Alarms",
+                        text = "Wakelocki i alarmy",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = "Inspect wakelocks",
+                        contentDescription = "Sprawdź wakelocki",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
@@ -975,12 +975,12 @@ fun LiveDashboardScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = if (activeLocks > 0) "$activeLocks active wakelocks" else "No active wakelocks",
+                            text = if (activeLocks > 0) "Aktywne wakelocki: $activeLocks" else "Brak aktywnych wakelocków",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "${kernel.totalAlarmWakeups} alarm wakeups • Awake screen off ${FormatUtils.formatDuration(snap.awakeScreenOffMs)}",
+                            text = "Wybudzenia alarmów: ${kernel.totalAlarmWakeups} • Wybudzony przy wył. ekranie: ${FormatUtils.formatDuration(snap.awakeScreenOffMs)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -1025,7 +1025,7 @@ fun LiveDashboardScreen(
         // SECTION LABEL: Statistics
         item(key = "statistics_section_label") {
             Text(
-                text = "Statistics",
+                text = "Statystyki",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -1054,13 +1054,13 @@ fun LiveDashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "History",
+                        text = "Historia",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     BentoHeaderPill(
-                        label = "All sessions",
+                        label = "Wszystkie sesje",
                         icon = Icons.Outlined.Schedule,
                         showChevron = true,
                         onClick = onOpenChartsTab
@@ -1082,7 +1082,7 @@ fun LiveDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         HistorySummaryColumn(
-                            label = "Charged",
+                            label = "Naładowano",
                             value = "$totalCharged%",
                             valueColor = sem.emerald,
                             modifier = Modifier.weight(1f)
@@ -1094,7 +1094,7 @@ fun LiveDashboardScreen(
                                 .background(sem.surfaceHighest)
                         )
                         HistorySummaryColumn(
-                            label = "Discharged",
+                            label = "Rozładowano",
                             value = "$totalDischarged%",
                             valueColor = sem.crimson,
                             modifier = Modifier.weight(1f)
@@ -1106,7 +1106,7 @@ fun LiveDashboardScreen(
                                 .background(sem.surfaceHighest)
                         )
                         HistorySummaryColumn(
-                            label = "Sessions",
+                            label = "Sesje",
                             value = "${sessionHistory.size}",
                             valueColor = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
