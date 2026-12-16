@@ -81,11 +81,11 @@ fun RootChargingControlCard(
 
     TelemetryCard(accentGlow = if (controlState.isChargingPaused || settings.rootChargeLimitEnabled) accent else null, modifier = modifier) {
         SectionHeader(
-            title = "Root Charging Control",
+            title = "Kontrola ładowania Root",
             subtitle = when {
-                !isRootGranted -> "Requires root (KernelSU / Magisk)"
+                !isRootGranted -> "Wymaga uprawnień root (KernelSU / Magisk)"
                 controlState.isSupported -> controlState.activeNodeLabel
-                else -> "Probing kernel charging switch…"
+                else -> "Wykrywanie przełącznika ładowania w jądrze…"
             },
             icon = Icons.Filled.BatteryChargingFull,
             accentColor = accent,
@@ -93,9 +93,9 @@ fun RootChargingControlCard(
                 StatusPillBadge(
                     label = when {
                         controlState.isChargingPaused && controlState.isBypassNode -> "Bypass"
-                        controlState.isChargingPaused -> "Paused"
-                        settings.rootChargeLimitEnabled -> "Cap ${settings.rootChargeLimitPercent}%"
-                        else -> "Off"
+                        controlState.isChargingPaused -> "Wstrzymano"
+                        settings.rootChargeLimitEnabled -> "Limit ${settings.rootChargeLimitPercent}%"
+                        else -> "Wył."
                     },
                     color = accent,
                     pulsing = controlState.isChargingPaused
@@ -129,12 +129,12 @@ fun RootChargingControlCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Auto charge limit",
+                    text = "Automatyczny limit ładowania",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Stop charging at target % (resumes 5% below)",
+                    text = "Zatrzymaj ładowanie przy docelowym % (wznawia 5% poniżej)",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -187,12 +187,12 @@ fun RootChargingControlCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Thermal auto-pause",
+                    text = "Termiczna pauza ładowania",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Pause charging above ${settings.rootThermalPauseTempC.toInt()}°C to prevent wear",
+                    text = "Wstrzymaj ładowanie powyżej ${settings.rootThermalPauseTempC.toInt()}°C, aby chronić ogniwo",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -257,9 +257,9 @@ fun RootChargingControlCard(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = when {
-                    pauseActive -> "Resume Charging Now"
-                    controlState.isBypassNode -> "Enable Charging Bypass Now"
-                    else -> "Pause Charging Now"
+                    pauseActive -> "Wznów ładowanie teraz"
+                    controlState.isBypassNode -> "Włącz ominięcie baterii (Bypass)"
+                    else -> "Wstrzymaj ładowanie teraz"
                 }
             )
         }
@@ -287,7 +287,7 @@ fun ChargerSpeedTesterCard(
     val speedRating = if (isPlugged) {
         TelemetryInsights.rateChargerSpeed(effectivePeakW, protocol.negotiatedMaxWatts)
     } else {
-        "Unplugged"
+        "Odłączono"
     }
     val accent = when {
         !isPlugged -> sem.mutedText
@@ -298,8 +298,8 @@ fun ChargerSpeedTesterCard(
 
     TelemetryCard(accentGlow = if (isPlugged) accent else null, modifier = modifier) {
         SectionHeader(
-            title = "Charger & Cable Tester",
-            subtitle = if (isPlugged) protocol.protocolName else "Plug in a charger to measure protocol & speed",
+            title = "Tester ładowarki i kabla",
+            subtitle = if (isPlugged) protocol.protocolName else "Podłącz ładowarkę, aby zmierzyć protokół i prędkość",
             icon = Icons.Filled.Bolt,
             accentColor = accent,
             trailing = {
@@ -322,21 +322,21 @@ fun ChargerSpeedTesterCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             SpeedStatCol(
-                label = "Live Power",
+                label = "Moc na żywo",
                 value = String.format(Locale.US, "%.2f W", liveWatts),
                 sub = String.format(Locale.US, "%.2f A", liveAmps),
                 color = if (isPlugged) sem.emerald else sem.mutedText,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Session Peak",
+                label = "Szczyt sesji",
                 value = String.format(Locale.US, "%.2f W", effectivePeakW),
                 sub = String.format(Locale.US, "%.2f A", effectivePeakA),
                 color = sem.cyan,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Negotiated",
+                label = "Negocjowana",
                 value = if (protocol.negotiatedMaxWatts > 0.0) {
                     String.format(Locale.US, "%.0f W", protocol.negotiatedMaxWatts)
                 } else "--",
@@ -368,7 +368,7 @@ fun ChargerSpeedTesterCard(
                             .filter { it.isNotBlank() }
                             .joinToString(" · ")
                         Text(
-                            text = "Controller: $rawMeta",
+                            text = "Kontroler: $rawMeta",
                             style = MaterialTheme.typography.labelSmall,
                             color = sem.mutedText,
                             maxLines = 1,
@@ -389,7 +389,7 @@ fun ChargerSpeedTesterCard(
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Reset Peak", style = MaterialTheme.typography.labelSmall)
+                    Text("Resetuj szczyt", style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -445,11 +445,11 @@ fun SevenCycleDrainSummaryCard(
 
     TelemetryCard(modifier = modifier.testTag("seven_cycle_summary_card")) {
         SectionHeader(
-            title = "7-Cycle Drain Summary",
+            title = "Podsumowanie 7 cykli",
             subtitle = if (summary.dischargeCycleCount > 0 || summary.chargeCycleCount > 0) {
-                "${summary.dischargeCycleCount} discharge · ${summary.chargeCycleCount} charge cycles"
+                "Rozładowania: ${summary.dischargeCycleCount} · Ładowania: ${summary.chargeCycleCount}"
             } else {
-                "Auto-tracks averages after charge/discharge cycles"
+                "Automatycznie uśrednia zużycie po cyklach ładowania i rozładowywania"
             },
             icon = Icons.Filled.Speed,
             accentColor = statusColor,
@@ -469,40 +469,40 @@ fun SevenCycleDrainSummaryCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             SpeedStatCol(
-                label = "Active / hr",
+                label = "Aktywny / h",
                 value = if (summary.dischargeCycleCount > 0) {
                     String.format(Locale.US, "%.1f%%", summary.avgActiveDrainPercentPerHr)
                 } else "--",
-                sub = "Screen on",
+                sub = "Ekran wł.",
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Idle / hr",
+                label = "Spoczynek / h",
                 value = if (summary.dischargeCycleCount > 0) {
                     String.format(Locale.US, "%.1f%%", summary.avgIdleDrainPercentPerHr)
                 } else "--",
-                sub = "Screen off",
+                sub = "Ekran wył.",
                 color = statusColor,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Deep Sleep",
+                label = "Głęboki sen",
                 value = if (summary.totalScreenOffMs > 0L) {
                     String.format(Locale.US, "%.0f%%", summary.avgDeepSleepRatioPercent)
                 } else "--",
-                sub = "of off time",
+                sub = "czasu wył.",
                 color = sem.emerald,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Avg Charge",
+                label = "Śr. ładowanie",
                 value = if (summary.chargeCycleCount > 0) {
                     String.format(Locale.US, "%.0f%%/h", summary.avgChargeRatePercentPerHr)
                 } else "--",
                 sub = if (summary.avgPeakChargeWatts > 0.0) {
-                    String.format(Locale.US, "%.1f W pk", summary.avgPeakChargeWatts)
-                } else "Peak W",
+                    String.format(Locale.US, "%.1f W szczyt", summary.avgPeakChargeWatts)
+                } else "Moc szczyt.",
                 color = sem.cyan,
                 modifier = Modifier.weight(1f)
             )
@@ -532,13 +532,13 @@ fun AwakeBlameBreakdownCard(
 
     TelemetryCard(accentGlow = if (awakeHeavy) sem.crimson else null, modifier = modifier.testTag("awake_blame_card")) {
         SectionHeader(
-            title = "Deep Sleep & Awake Blame",
-            subtitle = "Top culprits keeping CPU awake while screen is off",
+            title = "Głęboki sen i źródła wybudzeń",
+            subtitle = "Główne procesy utrzymujące wybudzenie CPU przy wyłączonym ekranie",
             icon = Icons.Filled.Hotel,
             accentColor = accent,
             trailing = {
                 StatusPillBadge(
-                    label = String.format(Locale.US, "%.0f%% Sleep", deepSleepPct),
+                    label = String.format(Locale.US, "%.0f%% snu", deepSleepPct),
                     color = accent
                 )
             }
@@ -555,21 +555,21 @@ fun AwakeBlameBreakdownCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             SpeedStatCol(
-                label = "Screen Off",
+                label = "Ekran wył.",
                 value = FormatUtils.formatDuration(snapshot.screenOffTimeMs),
                 sub = String.format(Locale.US, "%.1f%%", snapshot.screenOffUsedPercent),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Deep Sleep",
+                label = "Głęboki sen",
                 value = FormatUtils.formatDuration(snapshot.deepSleepMs),
                 sub = String.format(Locale.US, "%.0f%%", deepSleepPct),
                 color = sem.emerald,
                 modifier = Modifier.weight(1f)
             )
             SpeedStatCol(
-                label = "Awake Off",
+                label = "Wybudzony",
                 value = FormatUtils.formatDuration(snapshot.awakeScreenOffMs),
                 sub = String.format(Locale.US, "%.0f mAh", snapshot.awakeScreenOffUsedMah),
                 color = if (awakeHeavy) sem.crimson else sem.amber,
@@ -582,9 +582,9 @@ fun AwakeBlameBreakdownCard(
         if (blameItems.isEmpty()) {
             Text(
                 text = if (isRootGranted) {
-                    "No significant screen-off awake culprits detected since last unplug."
+                    "Nie wykryto istotnych źródeł wybudzania przy wyłączonym ekranie od ostatniego odłączenia."
                 } else {
-                    "Grant root access in System to inspect kernel wakeup sources and per-app wakelock blame."
+                    "Przyznaj dostęp root w Ustawieniach, aby sprawdzać źródła wybudzania jądra oraz wakelocki aplikacji."
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -664,7 +664,7 @@ fun AwakeBlameBreakdownCard(
                                     color = badgeColor
                                 )
                                 Text(
-                                    text = if (item.isActiveNow) "ACTIVE" else item.category,
+                                    text = if (item.isActiveNow) "AKTYWNY" else if (item.category == "Kernel") "Jądro" else item.category,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = badgeColor
                                 )
@@ -694,7 +694,7 @@ fun AwakeBlameBreakdownCard(
                                             modifier = Modifier.size(14.dp)
                                         )
                                         Spacer(modifier = Modifier.width(5.dp))
-                                        Text("Force Stop", style = MaterialTheme.typography.labelSmall, color = sem.crimson)
+                                        Text("Wymuś zatrzymanie", style = MaterialTheme.typography.labelSmall, color = sem.crimson)
                                     }
                                     OutlinedButton(
                                         onClick = { onRestrictAppBg(item.packageName, item.title) },
@@ -712,7 +712,7 @@ fun AwakeBlameBreakdownCard(
                                             modifier = Modifier.size(14.dp)
                                         )
                                         Spacer(modifier = Modifier.width(5.dp))
-                                        Text("Restrict BG", style = MaterialTheme.typography.labelSmall, color = sem.amber)
+                                        Text("Ogranicz w tle", style = MaterialTheme.typography.labelSmall, color = sem.amber)
                                     }
                                 } else {
                                     OutlinedButton(
@@ -721,7 +721,7 @@ fun AwakeBlameBreakdownCard(
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
-                                        Text("Open App Info", style = MaterialTheme.typography.labelSmall)
+                                        Text("Informacje o aplikacji", style = MaterialTheme.typography.labelSmall)
                                     }
                                 }
                             }
