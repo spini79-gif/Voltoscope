@@ -75,7 +75,7 @@ fun LazyListScope.settingsAboutItems(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Filled.ElectricBolt,
-                            contentDescription = "VoltScope logo",
+                            contentDescription = "Logo VoltScope",
                             tint = sem.pillAccent,
                             modifier = Modifier.size(28.dp)
                         )
@@ -98,7 +98,7 @@ fun LazyListScope.settingsAboutItems(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Hardware Battery Telemetry & Power Lab",
+                        text = "Sprzętowa telemetria baterii i laboratorium zasilania",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -110,13 +110,13 @@ fun LazyListScope.settingsAboutItems(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "About VoltScope",
+                text = "O aplikacji VoltScope",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "VoltScope is a precision Android battery telemetry and power diagnostics utility built for enthusiasts and rooted devices. It captures real-time voltage, current, wattage, temperature, and fuel-gauge capacity, tracks per-app consumption and wakelocks, archives interactive charge/discharge session graphs with automatic reboot recovery, and provides smart battery milestone alerts alongside optional root charge-limit controls.",
+                text = "VoltScope to precyzyjne narzędzie do telemetrii baterii i diagnostyki zasilania dla systemu Android, stworzone dla entuzjastów oraz zrootowanych urządzeń. Rejestruje w czasie rzeczywistym napięcie, natężenie prądu, moc, temperaturę oraz pojemność ogniwa, śledzi zużycie energii przez aplikacje i wakelocki, archiwizuje interaktywne wykresy sesji ładowania i rozładowywania z automatycznym wznawianiem po restarcie, a także oferuje inteligentne alerty oraz opcjonalną kontrolę limitów ładowania z uprawnieniami root.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -127,11 +127,11 @@ fun LazyListScope.settingsAboutItems(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                AboutFeatureTag("Live Power Scope")
-                AboutFeatureTag("Root Sysfs & Kernel")
-                AboutFeatureTag("Session Graphs")
-                AboutFeatureTag("Smart Charge Limits")
-                AboutFeatureTag("Battery Alerts")
+                AboutFeatureTag("Pomiar mocy na żywo")
+                AboutFeatureTag("Root Sysfs i jądro")
+                AboutFeatureTag("Wykresy sesji")
+                AboutFeatureTag("Inteligentne limity ładowania")
+                AboutFeatureTag("Alerty baterii")
             }
         }
     }
@@ -141,47 +141,47 @@ fun LazyListScope.settingsAboutItems(
         val sem = LocalTelemetryColors.current
         val runtimeMode = when (uiState.rootInfo.state) {
             RootState.GRANTED -> "Root (${uiState.rootInfo.suVersion.ifBlank { "Superuser" }})"
-            RootState.CHECKING -> "Probing root…"
-            RootState.UNAVAILABLE -> "Standard Android API"
+            RootState.CHECKING -> "Sprawdzanie roota…"
+            RootState.UNAVAILABLE -> "Standardowe API Androida"
         }
 
         TelemetryCard(modifier = Modifier.testTag("about_developer_card")) {
             SectionHeader(
-                title = "Developer & Build Info",
-                subtitle = "Authorship and runtime environment",
+                title = "Autor i informacje o kompilacji",
+                subtitle = "Autorstwo i środowisko uruchomieniowe",
                 icon = Icons.Filled.Code,
                 accentColor = sem.cyan
             )
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            AboutInfoRow(label = "Developer", value = "ef1x", emphasize = true)
+            AboutInfoRow(label = "Autor", value = "ef1x", emphasize = true)
             HorizontalDivider(
                 color = sem.border.copy(alpha = 0.35f),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
             AboutInfoRow(
-                label = "Version",
-                value = "${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
+                label = "Wersja",
+                value = "${BuildConfig.VERSION_NAME} (Kompilacja ${BuildConfig.VERSION_CODE})"
             )
             HorizontalDivider(
                 color = sem.border.copy(alpha = 0.35f),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
-            AboutInfoRow(label = "Package", value = BuildConfig.APPLICATION_ID)
+            AboutInfoRow(label = "Pakiet", value = BuildConfig.APPLICATION_ID)
             HorizontalDivider(
                 color = sem.border.copy(alpha = 0.35f),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
             AboutInfoRow(
-                label = "Platform",
+                label = "Platforma",
                 value = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
             )
             HorizontalDivider(
                 color = sem.border.copy(alpha = 0.35f),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
-            AboutInfoRow(label = "Telemetry Mode", value = runtimeMode)
+            AboutInfoRow(label = "Tryb telemetrii", value = runtimeMode)
         }
     }
 
@@ -190,8 +190,8 @@ fun LazyListScope.settingsAboutItems(
         val sem = LocalTelemetryColors.current
         TelemetryCard(modifier = Modifier.testTag("about_copyright_card")) {
             SectionHeader(
-                title = "Copyright & Notices",
-                subtitle = "Ownership and software attribution",
+                title = "Prawa autorskie i informacje prawne",
+                subtitle = "Własność i atrybucja oprogramowania",
                 icon = Icons.Filled.Copyright,
                 accentColor = sem.amber
             )
@@ -215,13 +215,13 @@ fun LazyListScope.settingsAboutItems(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "© $currentYear ef1x. All rights reserved.",
+                        text = "© $currentYear ef1x. Wszelkie prawa zastrzeżone.",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "VoltScope name, UI design, and telemetry architecture are developed and maintained by ef1x.",
+                        text = "Nazwa VoltScope, projekt interfejsu oraz architektura telemetrii zostały opracowane i są rozwijane przez ef1x.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -230,7 +230,7 @@ fun LazyListScope.settingsAboutItems(
 
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Built with Kotlin, Jetpack Compose, Material Design 3, AndroidX Room, and DataStore. Hardware readings reflect values reported by your device kernel and fuel-gauge IC; optional root charging controls operate strictly on user-enabled sysfs nodes.",
+                text = "Zbudowano przy użyciu Kotlin, Jetpack Compose, Material Design 3, AndroidX Room oraz DataStore. Odczyty sprzętowe odzwierciedlają wartości raportowane przez jądro urządzenia i układ kontrolera baterii; opcjonalne funkcje kontroli ładowania root działają wyłącznie na węzłach sysfs włączonych przez użytkownika.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
