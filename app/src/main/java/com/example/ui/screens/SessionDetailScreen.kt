@@ -69,12 +69,12 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 
 private enum class SessionChartMetric(val label: String, val unit: String) {
-    LEVEL("Level", "%"),
+    LEVEL("Poziom", "%"),
     MAH("mAh", "mAh"),
-    POWER("Power", "W"),
-    CURRENT("Current", "mA"),
-    TEMP("Temp", "°C"),
-    VOLTAGE("Voltage", "V")
+    POWER("Moc", "W"),
+    CURRENT("Natężenie", "mA"),
+    TEMP("Temp.", "°C"),
+    VOLTAGE("Napięcie", "V")
 }
 
 @Composable
@@ -170,10 +170,10 @@ fun SessionDetailScreen(
                 ) {
                     StatusPillBadge(
                         label = when {
-                            isLiveSession && session.isCharging -> "LIVE • Charging • ${session.pluggedSource}"
-                            isLiveSession -> "LIVE • Discharging"
-                            session.isCharging -> "Charging • ${session.pluggedSource}"
-                            else -> "Discharging Session"
+                            isLiveSession && session.isCharging -> "NA ŻYWO • Ładowanie • ${session.pluggedSource}"
+                            isLiveSession -> "NA ŻYWO • Rozładowywanie"
+                            session.isCharging -> "Ładowanie • ${session.pluggedSource}"
+                            else -> "Sesja rozładowywania"
                         },
                         color = sessionAccent
                     )
@@ -183,7 +183,7 @@ fun SessionDetailScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Close,
-                            contentDescription = "Close session detail",
+                            contentDescription = "Zamknij szczegóły sesji",
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -200,7 +200,7 @@ fun SessionDetailScreen(
                     color = sessionAccent
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                val endLabel = if (isLiveSession) "Now" else FormatUtils.formatTimeMin(session.endTimeMs)
+                val endLabel = if (isLiveSession) "Teraz" else FormatUtils.formatTimeMin(session.endTimeMs)
                 Text(
                     text = "${FormatUtils.formatDateTimeShort(session.startTimeMs)} – $endLabel • ${FormatUtils.formatMah(session.mahDelta)} • ${FormatUtils.formatRatePercentPerHr(session.ratePercentPerHr)}",
                     style = MaterialTheme.typography.bodySmall,
@@ -216,10 +216,10 @@ fun SessionDetailScreen(
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    DetailStatCol("Duration", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
-                    DetailStatCol("Screen On", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
-                    DetailStatCol("Screen Off", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
-                    DetailStatCol("Deep Sleep", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
+                    DetailStatCol("Czas trwania", FormatUtils.formatDuration(session.durationMs), MaterialTheme.colorScheme.onSurface)
+                    DetailStatCol("Ekran wł.", FormatUtils.formatDuration(session.screenOnMs), sem.cyan)
+                    DetailStatCol("Ekran wył.", FormatUtils.formatDuration(session.screenOffMs), MaterialTheme.colorScheme.onSurfaceVariant)
+                    DetailStatCol("Głęboki sen", FormatUtils.formatDuration(session.deepSleepMs), sem.emerald)
                 }
             }
         }
@@ -228,11 +228,11 @@ fun SessionDetailScreen(
         item(key = "session_detail_graph") {
             TelemetryCard(accentGlow = metricColor) {
                 SectionHeader(
-                    title = "Session Telemetry Graph",
+                    title = "Wykres telemetrii sesji",
                     subtitle = if (isSyntheticFallback) {
-                        "Summary view — point-by-point samples record on new sessions"
+                        "Widok podsumowania — szczegółowe próbki są rejestrowane dla nowych sesji"
                     } else {
-                        "${samples.size} pts • tap or drag graph to inspect"
+                        "Próbki: ${samples.size} • dotknij lub przesuń palcem po wykresie"
                     },
                     icon = Icons.AutoMirrored.Filled.ShowChart,
                     accentColor = metricColor
@@ -287,9 +287,9 @@ fun SessionDetailScreen(
                         Column {
                             Text(
                                 text = if (activeSample != null) {
-                                    "At ${FormatUtils.formatTimeSec(inspectPoint.timestampMs)}"
+                                    "Godz. ${FormatUtils.formatTimeSec(inspectPoint.timestampMs)}"
                                 } else {
-                                    "Session End • ${FormatUtils.formatTimeMin(inspectPoint.timestampMs)}"
+                                    "Koniec sesji • ${FormatUtils.formatTimeMin(inspectPoint.timestampMs)}"
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -372,8 +372,8 @@ fun SessionDetailScreen(
         item(key = "session_detail_stats") {
             TelemetryCard {
                 SectionHeader(
-                    title = "Electrical & Thermal Summary",
-                    subtitle = if (session.isCharging) "Active charging phase statistics" else "Discharge session statistics",
+                    title = "Podsumowanie elektryczne i termiczne",
+                    subtitle = if (session.isCharging) "Statystyki fazy ładowania" else "Statystyki sesji rozładowywania",
                     icon = Icons.Filled.ElectricBolt,
                     accentColor = sem.amber
                 )
@@ -383,13 +383,13 @@ fun SessionDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     SummaryMetricTile(
-                        label = "Avg Power",
+                        label = "Średnia moc",
                         value = String.format(Locale.US, "%.2f W", abs(session.avgPowerWatts)),
                         color = sem.emerald,
                         modifier = Modifier.weight(1f)
                     )
                     SummaryMetricTile(
-                        label = "Peak Power",
+                        label = "Moc szczytowa",
                         value = String.format(Locale.US, "%.2f W", session.peakPowerWatts),
                         color = sem.cyan,
                         modifier = Modifier.weight(1f)
@@ -401,13 +401,13 @@ fun SessionDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     SummaryMetricTile(
-                        label = "Avg Current",
+                        label = "Średnie natężenie",
                         value = String.format(Locale.US, "%.0f mA", abs(session.avgCurrentMa)),
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     SummaryMetricTile(
-                        label = "Peak Current",
+                        label = "Natężenie szczytowe",
                         value = String.format(Locale.US, "%.2f A", session.peakAmps),
                         color = sem.violet,
                         modifier = Modifier.weight(1f)
@@ -421,13 +421,13 @@ fun SessionDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     SummaryMetricTile(
-                        label = "Avg Temp",
+                        label = "Średnia temp.",
                         value = String.format(Locale.US, "%.1f °C", session.avgTempC),
                         color = sem.amber,
                         modifier = Modifier.weight(1f)
                     )
                     SummaryMetricTile(
-                        label = "Max Temp",
+                        label = "Maks. temp.",
                         value = String.format(Locale.US, "%.1f °C", session.maxTempC),
                         color = if (session.maxTempC >= 42.0) sem.crimson else sem.amber,
                         modifier = Modifier.weight(1f)
