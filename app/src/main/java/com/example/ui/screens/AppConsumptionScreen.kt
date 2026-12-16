@@ -194,9 +194,9 @@ fun AppConsumptionScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = if (uiState.rootInfo.isGranted) {
-                            "Android 13+ blocks sideloaded Usage Access in Settings. Tap Grant via Root to activate it instantly."
+                            "Android 13+ blokuje w ustawieniach dostęp do danych użycia dla aplikacji spoza sklepu. Kliknij Przyznaj przez Root, aby aktywować go natychmiast."
                         } else {
-                            "If Usage Access is greyed out on Android 13+, tap App Info → ⋮ menu → Allow restricted settings, then enable Usage Access."
+                            "Jeśli dostęp do danych użycia jest wyszarzony na Androidzie 13+, kliknij Informacje o aplikacji → menu ⋮ → Zezwól na ograniczone ustawienia, a następnie włącz dostęp."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -223,7 +223,7 @@ fun AppConsumptionScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Grant via Root", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text("Przyznaj przez Root", maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             OutlinedButton(
                                 onClick = onOpenUsageAccessSettings,
@@ -239,7 +239,7 @@ fun AppConsumptionScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Settings", color = sem.amber, maxLines = 1)
+                                Text("Ustawienia", color = sem.amber, maxLines = 1)
                             }
                         } else {
                             Button(
@@ -267,7 +267,7 @@ fun AppConsumptionScreen(
                                     .weight(1f)
                                     .testTag("open_own_app_info_button")
                             ) {
-                                Text("App Info", maxLines = 1)
+                                Text("O aplikacji", maxLines = 1)
                             }
                         }
                     }
@@ -279,8 +279,8 @@ fun AppConsumptionScreen(
         item(key = "apps_summary") {
             TelemetryCard(accentGlow = if (rootAttributedCount > 0) sem.emerald else sem.cyan) {
                 SectionHeader(
-                    title = "App Battery Usage",
-                    subtitle = "Since unplugged • ${filteredApps.size} apps • ${FormatUtils.formatMah(totalMah)}",
+                    title = "Zużycie baterii przez aplikacje",
+                    subtitle = "Od odłączenia • ${filteredApps.size} aplikacji • ${FormatUtils.formatMah(totalMah)}",
                     icon = Icons.Filled.Apps,
                     accentColor = if (rootAttributedCount > 0) sem.emerald else sem.cyan,
                     trailing = {
@@ -297,7 +297,7 @@ fun AppConsumptionScreen(
                             } else {
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
-                                    contentDescription = "Refresh app usage",
+                                    contentDescription = "Odśwież zużycie aplikacji",
                                     tint = sem.cyan
                                 )
                             }
@@ -317,7 +317,7 @@ fun AppConsumptionScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Total App Energy Used",
+                            text = "Całkowita energia zużyta przez aplikacje",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -331,7 +331,7 @@ fun AppConsumptionScreen(
                         )
                     }
                     StatusPillBadge(
-                        label = String.format(Locale.US, "%.1f%% of battery", totalCapacityPct),
+                        label = String.format(Locale.US, "%.1f%% baterii", totalCapacityPct),
                         color = if (rootAttributedCount > 0) sem.emerald else sem.cyan
                     )
                 }
@@ -348,7 +348,7 @@ fun AppConsumptionScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Screen On · ${FormatUtils.formatMah(totalFgMah)}",
+                            text = "Ekran włączony · ${FormatUtils.formatMah(totalFgMah)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -363,7 +363,7 @@ fun AppConsumptionScreen(
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "Background · ${FormatUtils.formatMah(totalBgMah)}",
+                            text = "W tle · ${FormatUtils.formatMah(totalBgMah)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -398,25 +398,25 @@ fun AppConsumptionScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     CompactTimeStat(
-                        "Unplugged",
+                        "Odłączono",
                         FormatUtils.formatDuration(snap.totalTimeMs),
                         MaterialTheme.colorScheme.onSurface,
                         subValue = FormatUtils.formatMah(unpluggedUsedMah)
                     )
                     CompactTimeStat(
-                        "Screen On",
+                        "Ekran wł.",
                         FormatUtils.formatDuration(snap.screenOnTimeMs),
                         sem.cyan,
                         subValue = FormatUtils.formatMah(snap.screenOnUsedMah)
                     )
                     CompactTimeStat(
-                        "Deep Sleep",
+                        "Głęboki sen",
                         FormatUtils.formatDuration(snap.deepSleepMs),
                         sem.emerald,
                         subValue = FormatUtils.formatMah(snap.deepSleepUsedMah)
                     )
                     CompactTimeStat(
-                        "Awake",
+                        "Wybudzony",
                         FormatUtils.formatDuration(snap.awakeScreenOffMs),
                         sem.amber,
                         subValue = FormatUtils.formatMah(snap.awakeScreenOffUsedMah)
@@ -433,21 +433,21 @@ fun AppConsumptionScreen(
                     onValueChange = onSearchChange,
                     placeholder = {
                         Text(
-                            text = "Search apps…",
+                            text = "Szukaj aplikacji…",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Filled.Search,
-                            contentDescription = "Search apps",
+                            contentDescription = "Szukaj aplikacji",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     },
                     trailingIcon = {
                         if (uiState.appSearchQuery.isNotEmpty()) {
                             IconButton(onClick = { onSearchChange("") }) {
-                                Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                                Icon(Icons.Filled.Close, contentDescription = "Wyczyść wyszukiwanie")
                             }
                         }
                     },
@@ -511,12 +511,12 @@ fun AppConsumptionScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.Sort,
-                                    contentDescription = "Sort apps",
+                                    contentDescription = "Sortuj aplikacje",
                                     tint = sem.cyan,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Sort: ${uiState.appSortMode.label}",
+                                    text = "Sortuj: ${uiState.appSortMode.label}",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -553,7 +553,7 @@ fun AppConsumptionScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = "System apps",
+                            text = "Aplikacje systemowe",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -584,13 +584,13 @@ fun AppConsumptionScreen(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "No matching apps found",
+                            text = "Nie znaleziono pasujących aplikacji",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Try showing system apps or clearing your search filter.",
+                            text = "Spróbuj włączyć aplikacje systemowe lub wyczyścić filtr wyszukiwania.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -693,9 +693,9 @@ private fun AppTelemetryRowCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = buildString {
-                            append("${FormatUtils.formatDuration(app.screenOnTimeMs)} screen on")
+                            append("${FormatUtils.formatDuration(app.screenOnTimeMs)} ekran wł.")
                             if (app.backgroundTimeMs > 0L) {
-                                append(" • ${FormatUtils.formatDuration(app.backgroundTimeMs)} bg")
+                                append(" • ${FormatUtils.formatDuration(app.backgroundTimeMs)} w tle")
                             }
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -715,7 +715,7 @@ private fun AppTelemetryRowCard(
                         color = if (app.estimatedPercent > 15f) sem.amber else sem.cyan
                     )
                     Text(
-                        text = String.format(Locale.US, "%.1f%% • %.1f%% batt", app.estimatedPercent, app.batteryCapacityPercent),
+                        text = String.format(Locale.US, "%.1f%% • %.1f%% bat.", app.estimatedPercent, app.batteryCapacityPercent),
                         style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFamily),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -740,11 +740,11 @@ private fun AppTelemetryRowCard(
             ) {
                 Text(
                     text = buildString {
-                        append("FG ${FormatUtils.formatMah(app.foregroundEstimatedMah)}")
+                        append("Pierwszy plan ${FormatUtils.formatMah(app.foregroundEstimatedMah)}")
                         if (app.backgroundEstimatedMah >= 0.05) {
-                            append(" • BG ${FormatUtils.formatMah(app.backgroundEstimatedMah)}")
+                            append(" • Tło ${FormatUtils.formatMah(app.backgroundEstimatedMah)}")
                         } else {
-                            append(" • Total ${FormatUtils.formatDuration(app.totalUsageTimeMs)}")
+                            append(" • Razem ${FormatUtils.formatDuration(app.totalUsageTimeMs)}")
                         }
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -756,7 +756,7 @@ private fun AppTelemetryRowCard(
                 if (app.wakelockTimeMs > 0L || app.wakelockCount > 0) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "${app.wakelockCount} wakes (${FormatUtils.formatDuration(app.wakelockTimeMs)})",
+                        text = "${app.wakelockCount} wybudzeń (${FormatUtils.formatDuration(app.wakelockTimeMs)})",
                         style = MaterialTheme.typography.labelSmall,
                         color = if (app.hasActiveWakelock) sem.crimson else sem.amber
                     )
@@ -809,7 +809,7 @@ private fun AppDetailInspectorScreen(
                             Text(
                                 text = String.format(
                                     Locale.US,
-                                    "%.1f%% of usage • %s (%.1f%% of battery)",
+                                    "%.1f%% zużycia • %s (%.1f%% baterii)",
                                     app.estimatedPercent,
                                     FormatUtils.formatMah(app.estimatedMah),
                                     app.batteryCapacityPercent
@@ -834,9 +834,9 @@ private fun AppDetailInspectorScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatusPillBadge("Bucket: ${app.standbyBucket}", sem.violet)
+                    StatusPillBadge("Stan czuwania: ${app.standbyBucket}", sem.violet)
                     if (app.hasActiveWakelock) {
-                        StatusPillBadge("Active Wakelock", sem.crimson, pulsing = true)
+                        StatusPillBadge("Aktywny wakelock", sem.crimson, pulsing = true)
                     }
                 }
 
@@ -873,17 +873,17 @@ private fun AppDetailInspectorScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     MetricTile(
-                        label = "Total Used",
+                        label = "Zużyto łącznie",
                         value = FormatUtils.formatMah(app.estimatedMah),
-                        subValue = "${FormatUtils.formatDuration(app.totalUsageTimeMs)} · ${app.launchCount} launches",
+                        subValue = "${FormatUtils.formatDuration(app.totalUsageTimeMs)} · ${app.launchCount} uruchomień",
                         icon = Icons.Outlined.Schedule,
                         accentColor = sem.cyan,
                         modifier = Modifier.weight(1f)
                     )
                     MetricTile(
-                        label = "Screen On",
+                        label = "Ekran włączony",
                         value = FormatUtils.formatDuration(app.screenOnTimeMs),
-                        subValue = "${FormatUtils.formatMah(app.foregroundEstimatedMah)} used",
+                        subValue = "Zużyto ${FormatUtils.formatMah(app.foregroundEstimatedMah)}",
                         icon = Icons.Outlined.Smartphone,
                         accentColor = sem.emerald,
                         modifier = Modifier.weight(1f)
@@ -895,20 +895,20 @@ private fun AppDetailInspectorScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     MetricTile(
-                        label = "Screen Off",
+                        label = "Ekran wyłączony",
                         value = FormatUtils.formatDuration(app.screenOffTimeMs),
-                        subValue = "${FormatUtils.formatMah(app.backgroundEstimatedMah)} used",
+                        subValue = "Zużyto ${FormatUtils.formatMah(app.backgroundEstimatedMah)}",
                         icon = Icons.Outlined.Bedtime,
                         accentColor = sem.amber,
                         modifier = Modifier.weight(1f)
                     )
                     MetricTile(
-                        label = "Background",
+                        label = "W tle",
                         value = FormatUtils.formatDuration(app.backgroundTimeMs),
                         subValue = buildString {
                             append(FormatUtils.formatMah(app.backgroundEstimatedMah))
                             if (app.foregroundServiceTimeMs > 0L) {
-                                append(" · FGS ${FormatUtils.formatDuration(app.foregroundServiceTimeMs)}")
+                                append(" · Usługa ${FormatUtils.formatDuration(app.foregroundServiceTimeMs)}")
                             }
                         },
                         icon = Icons.Outlined.Memory,
@@ -923,8 +923,8 @@ private fun AppDetailInspectorScreen(
         item(key = "detail_wakelocks") {
             TelemetryCard(accentGlow = if (app.hasActiveWakelock || app.wakelockTimeMs > 0L) sem.amber else null) {
                 SectionHeader(
-                    title = "Wakelocks",
-                    subtitle = "${FormatUtils.formatDuration(app.wakelockTimeMs)} held • ${app.wakelockCount} wake events",
+                    title = "Wakelocki",
+                    subtitle = "Czas blokady: ${FormatUtils.formatDuration(app.wakelockTimeMs)} • Wybudzenia: ${app.wakelockCount}",
                     icon = Icons.Filled.LockOpen,
                     accentColor = if (app.hasActiveWakelock) sem.crimson else sem.amber
                 )
@@ -932,9 +932,9 @@ private fun AppDetailInspectorScreen(
                 if (app.wakelockDetails.isEmpty()) {
                     Text(
                         text = if (app.hasRootStats) {
-                            "This app hasn't held any significant wakelocks."
+                            "Ta aplikacja nie utrzymywała żadnych istotnych wakelocków."
                         } else {
-                            "Grant root access to inspect exact wakelock tag names for this app."
+                            "Przyznaj dostęp root, aby sprawdzić dokładne nazwy wakelocków tej aplikacji."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -960,7 +960,7 @@ private fun AppDetailInspectorScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "${wl.count} wake events",
+                                        text = "Wybudzenia: ${wl.count}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -984,45 +984,45 @@ private fun AppDetailInspectorScreen(
         item(key = "detail_low_level") {
             TelemetryCard {
                 SectionHeader(
-                    title = "Technical Details",
-                    subtitle = "CPU time, network usage, and package info",
+                    title = "Szczegóły techniczne",
+                    subtitle = "Czas procesora, zużycie sieci i informacje o pakiecie",
                     icon = Icons.Outlined.LockClock,
                     accentColor = sem.cyan
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                DetailKeyValueRow("Total Energy Used", FormatUtils.formatMah(app.estimatedMah))
-                DetailKeyValueRow("Screen On Energy", FormatUtils.formatMah(app.foregroundEstimatedMah))
-                DetailKeyValueRow("Background Energy", FormatUtils.formatMah(app.backgroundEstimatedMah))
-                DetailKeyValueRow("Package", app.packageName)
+                DetailKeyValueRow("Całkowita zużyta energia", FormatUtils.formatMah(app.estimatedMah))
+                DetailKeyValueRow("Energia (ekran włączony)", FormatUtils.formatMah(app.foregroundEstimatedMah))
+                DetailKeyValueRow("Energia (w tle)", FormatUtils.formatMah(app.backgroundEstimatedMah))
+                DetailKeyValueRow("Pakiet", app.packageName)
                 DetailKeyValueRow("UID", "${app.uid}")
-                DetailKeyValueRow("CPU User Time", FormatUtils.formatDuration(app.cpuUserMs))
-                DetailKeyValueRow("CPU System Time", FormatUtils.formatDuration(app.cpuSystemMs))
+                DetailKeyValueRow("Czas CPU (użytkownik)", FormatUtils.formatDuration(app.cpuUserMs))
+                DetailKeyValueRow("Czas CPU (system)", FormatUtils.formatDuration(app.cpuSystemMs))
                 if (app.bgCpuMs > 0L) {
-                    DetailKeyValueRow("Background CPU", FormatUtils.formatDuration(app.bgCpuMs))
+                    DetailKeyValueRow("CPU w tle", FormatUtils.formatDuration(app.bgCpuMs))
                 }
                 if (app.jobTimeMs > 0L || app.jobCount > 0) {
                     DetailKeyValueRow(
-                        "Background Jobs",
+                        "Zadania w tle",
                         "${FormatUtils.formatDuration(app.jobTimeMs)} (${app.jobCount}x)"
                     )
                 }
                 if (app.syncTimeMs > 0L || app.syncCount > 0) {
                     DetailKeyValueRow(
-                        "Background Syncs",
+                        "Synchronizacje w tle",
                         "${FormatUtils.formatDuration(app.syncTimeMs)} (${app.syncCount}x)"
                     )
                 }
-                DetailKeyValueRow("Data Received", FormatUtils.formatBytes(app.rxBytes))
-                DetailKeyValueRow("Data Sent", FormatUtils.formatBytes(app.txBytes))
+                DetailKeyValueRow("Odebrane dane", FormatUtils.formatBytes(app.rxBytes))
+                DetailKeyValueRow("Wysłane dane", FormatUtils.formatBytes(app.txBytes))
                 if (app.bgNetworkBytes > 0L) {
-                    DetailKeyValueRow("Background Data", FormatUtils.formatBytes(app.bgNetworkBytes))
+                    DetailKeyValueRow("Dane w tle", FormatUtils.formatBytes(app.bgNetworkBytes))
                 }
-                DetailKeyValueRow("BG Data Source", app.backgroundDataSource)
+                DetailKeyValueRow("Źródło danych w tle", app.backgroundDataSource)
                 DetailKeyValueRow(
-                    "Last Active",
-                    if (app.lastTimeUsedMs > 0L) FormatUtils.formatTimeSec(app.lastTimeUsedMs) else "N/A"
+                    "Ostatnia aktywność",
+                    if (app.lastTimeUsedMs > 0L) FormatUtils.formatTimeSec(app.lastTimeUsedMs) else "Brak"
                 )
-                DetailKeyValueRow("Category", if (app.isSystemApp) "System App" else "Installed App")
+                DetailKeyValueRow("Kategoria", if (app.isSystemApp) "Aplikacja systemowa" else "Aplikacja zainstalowana")
             }
         }
     }
