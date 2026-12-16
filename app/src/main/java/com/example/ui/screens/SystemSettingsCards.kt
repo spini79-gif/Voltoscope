@@ -83,17 +83,17 @@ fun BackgroundProtectionCard(
         modifier = modifier
     ) {
         SectionHeader(
-            title = "BG Monitor",
+            title = "Monitor w tle",
             subtitle = if (isIgnoringBatteryOptimizations) {
-                "Unrestricted background telemetry & persistent foreground service"
+                "Nieograniczona telemetria w tle i stała usługa pierwszoplanowa"
             } else {
-                "Keep VoltScope running without Android killing background logging"
+                "Utrzymuj działanie VoltScope bez zamykania logowania przez system Android"
             },
             icon = Icons.Filled.Shield,
             accentColor = if (monitorActive) sem.emerald else sem.pillAccent,
             trailing = {
                 StatusPillBadge(
-                    label = if (monitorActive) "Active" else "Off",
+                    label = if (monitorActive) "Aktywny" else "Wył.",
                     color = badgeColor,
                     pulsing = monitorActive
                 )
@@ -109,13 +109,13 @@ fun BackgroundProtectionCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Background monitoring",
+                    text = "Monitorowanie w tle",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Runs a low-overhead foreground service; pauses root probes when screen is off",
+                    text = "Uruchamia lekką usługę pierwszoplanową; wstrzymuje sondy root przy wyłączonym ekranie",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -137,13 +137,13 @@ fun BackgroundProtectionCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Start on boot",
+                    text = "Uruchom przy starcie systemu",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Automatically restore monitoring, pinned notification & charge limit after reboot",
+                    text = "Automatycznie wznawiaj monitorowanie, przypięte powiadomienie i limit ładowania po restarcie",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -161,7 +161,7 @@ fun BackgroundProtectionCard(
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "Telemetry sampling interval",
+            text = "Interwał próbkowania telemetrii",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -209,7 +209,7 @@ fun BackgroundProtectionCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isIgnoringBatteryOptimizations) "Unrestricted ✓" else "Set Unrestricted",
+                    text = if (isIgnoringBatteryOptimizations) "Bez ograniczeń ✓" else "Ustaw bez ograniczeń",
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -232,7 +232,7 @@ fun BackgroundProtectionCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Root Whitelist",
+                        text = "Wyklucz przez Root",
                         color = sem.emerald,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -274,13 +274,13 @@ fun NativeNotificationCard(
         modifier = modifier
     ) {
         SectionHeader(
-            title = "Status Bar & Lockscreen",
-            subtitle = "Live color-matched notification with battery progress bar & stats",
+            title = "Pasek stanu i ekran blokady",
+            subtitle = "Powiadomienie na żywo dopasowane do motywu z paskiem baterii i statystykami",
             icon = Icons.Filled.NotificationsActive,
             accentColor = if (enabled) sem.emerald else sem.pillAccent,
             trailing = {
                 StatusPillBadge(
-                    label = if (enabled) "Pinned" else "Off",
+                    label = if (enabled) "Przypięte" else "Wył.",
                     color = if (enabled) sem.emerald else sem.mutedText,
                     pulsing = enabled
                 )
@@ -296,13 +296,13 @@ fun NativeNotificationCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Pinned status-bar notification",
+                    text = "Przypięte powiadomienie na pasku stanu",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Always-expanded notification matching your app colors",
+                    text = "Zawsze rozwinięte powiadomienie dopasowane do kolorów aplikacji",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -324,13 +324,13 @@ fun NativeNotificationCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Show on lockscreen",
+                    text = "Pokaż na ekranie blokady",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Display full live battery stats publicly on the lockscreen",
+                    text = "Wyświetlaj pełne statystyki baterii na żywo na ekranie blokady",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -353,7 +353,7 @@ fun NativeNotificationCard(
                     .fillMaxWidth()
                     .testTag("grant_native_notif_permission_button")
             ) {
-                Text("Allow Android Notifications", color = sem.amber)
+                Text("Zezwól na powiadomienia Androida", color = sem.amber)
             }
         }
 
@@ -424,18 +424,18 @@ fun NativeNotificationCard(
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    NotificationPreviewRow("Unplugged", display.unpluggedTime, display.unpluggedPct, display.unpluggedMah, sem.pillAccent, fontSizeSp)
-                    NotificationPreviewRow("Screen on", display.screenOnTime, display.screenOnPct, display.screenOnMah, MaterialTheme.colorScheme.onSurface, fontSizeSp)
-                    NotificationPreviewRow("Screen off", display.screenOffTime, display.screenOffPct, display.screenOffMah, sem.violet, fontSizeSp)
-                    NotificationPreviewRow("Deep sleep", display.deepSleepTime, display.deepSleepPct, display.deepSleepMah, sem.emerald, fontSizeSp)
-                    NotificationPreviewRow("Awake", display.awakeTime, display.awakePct, display.awakeMah, sem.amber, fontSizeSp)
+                    NotificationPreviewRow("Odłączono", display.unpluggedTime, display.unpluggedPct, display.unpluggedMah, sem.pillAccent, fontSizeSp)
+                    NotificationPreviewRow("Ekran wł.", display.screenOnTime, display.screenOnPct, display.screenOnMah, MaterialTheme.colorScheme.onSurface, fontSizeSp)
+                    NotificationPreviewRow("Ekran wył.", display.screenOffTime, display.screenOffPct, display.screenOffMah, sem.violet, fontSizeSp)
+                    NotificationPreviewRow("Głęboki sen", display.deepSleepTime, display.deepSleepPct, display.deepSleepMah, sem.emerald, fontSizeSp)
+                    NotificationPreviewRow("Wybudzony", display.awakeTime, display.awakePct, display.awakeMah, sem.amber, fontSizeSp)
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "Refresh cycle",
+            text = "Cykl odświeżania",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -469,7 +469,7 @@ fun NativeNotificationCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Notification text size",
+                text = "Rozmiar tekstu powiadomienia",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -494,7 +494,7 @@ fun NativeNotificationCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Remove,
-                    contentDescription = "Decrease notification font size",
+                    contentDescription = "Zmniejsz czcionkę powiadomienia",
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -517,7 +517,7 @@ fun NativeNotificationCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = "Increase notification font size",
+                    contentDescription = "Zwiększ czcionkę powiadomienia",
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -543,7 +543,7 @@ fun NativeNotificationCard(
 
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Now row items",
+            text = "Elementy wiersza bieżącego",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -576,7 +576,7 @@ fun NativeNotificationCard(
             FilterChip(
                 selected = settings.notifShowEta,
                 onClick = { onToggleShowEta(!settings.notifShowEta) },
-                label = { Text("Time left", style = MaterialTheme.typography.labelMedium) },
+                label = { Text("Pozostały czas", style = MaterialTheme.typography.labelMedium) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = sem.pillAccent.copy(alpha = 0.18f),
                     selectedLabelColor = sem.pillAccent
@@ -648,8 +648,8 @@ fun BatteryAlertsSettingsCard(
     val sem = LocalTelemetryColors.current
     TelemetryCard(modifier = modifier) {
         SectionHeader(
-            title = "Battery Alerts",
-            subtitle = "Thermal limit, high drain spike, and charge target alerts",
+            title = "Alerty baterii",
+            subtitle = "Limit temperatury, wysoki pobór prądu i alerty celu ładowania",
             icon = Icons.Filled.Warning,
             accentColor = if (alertsEnabled) sem.amber else sem.mutedText,
             trailing = {
@@ -660,7 +660,7 @@ fun BatteryAlertsSettingsCard(
                     modifier = Modifier.testTag("system_manage_alerts_button")
                 ) {
                     Text(
-                        text = if (alertsEnabled) "Configure" else "Set up",
+                        text = if (alertsEnabled) "Konfiguruj" else "Skonfiguruj",
                         color = sem.pillAccent
                     )
                 }
