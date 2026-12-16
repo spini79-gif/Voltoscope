@@ -75,11 +75,11 @@ fun AppLoggerCard(
 
     TelemetryCard(modifier = modifier) {
         SectionHeader(
-            title = "App Logger",
+            title = "Dziennik aplikacji",
             subtitle = if (loggerEnabled) {
-                "${filtered.size} diagnostic events captured"
+                "Zarejestrowane zdarzenia diagnostyczne: ${filtered.size}"
             } else {
-                "Paused — new events are not being recorded"
+                "Wstrzymano — nowe zdarzenia nie są rejestrowane"
             },
             icon = Icons.Filled.Terminal,
             accentColor = if (loggerEnabled) sem.pillAccent else sem.mutedText,
@@ -91,7 +91,7 @@ fun AppLoggerCard(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.ContentCopy,
-                            contentDescription = "Copy app logs",
+                            contentDescription = "Kopiuj logi aplikacji",
                             tint = sem.cyan,
                             modifier = Modifier.size(19.dp)
                         )
@@ -102,7 +102,7 @@ fun AppLoggerCard(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Share,
-                            contentDescription = "Share app logs",
+                            contentDescription = "Udostępnij logi aplikacji",
                             tint = sem.pillAccent,
                             modifier = Modifier.size(19.dp)
                         )
@@ -113,7 +113,7 @@ fun AppLoggerCard(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.DeleteSweep,
-                            contentDescription = "Clear app logs",
+                            contentDescription = "Wyczyść logi aplikacji",
                             tint = sem.crimson,
                             modifier = Modifier.size(20.dp)
                         )
@@ -146,13 +146,13 @@ fun AppLoggerCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = "Diagnostic logging",
+                            text = "Rejestrowanie diagnostyczne",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         StatusPillBadge(
-                            label = if (loggerEnabled) "On" else "Off",
+                            label = if (loggerEnabled) "Wł." else "Wył.",
                             color = if (loggerEnabled) sem.emerald else sem.mutedText,
                             pulsing = loggerEnabled
                         )
@@ -160,9 +160,9 @@ fun AppLoggerCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = if (loggerEnabled) {
-                            "Recording root, service, theme, and session events"
+                            "Rejestrowanie zdarzeń roota, usługi, motywu i sesji"
                         } else {
-                            "Turn off to save memory and skip diagnostic log capture"
+                            "Wyłącz, aby oszczędzać pamięć i pominąć zapis logów diagnostycznych"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -185,7 +185,7 @@ fun AppLoggerCard(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            val labels = listOf("All", "Root", "Telemetry", "Warn / Err")
+            val labels = listOf("Wszystkie", "Root", "Telemetria", "Ostrz. / Błędy")
             labels.forEachIndexed { idx, label ->
                 FilterChip(
                     selected = filterIdx == idx,
@@ -209,7 +209,7 @@ fun AppLoggerCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "No log entries match this filter yet.",
+                    text = "Brak wpisów w dzienniku pasujących do tego filtra.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(14.dp)
