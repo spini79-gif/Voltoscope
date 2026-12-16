@@ -81,7 +81,7 @@ fun LazyListScope.diagnosticsSections(
 
     item(key = "diag_sub_bar") {
         SegmentedPillBar(
-            options = listOf("Wakelocks", "Hardware", "Raw Sysfs"),
+            options = listOf("Wakelocki", "Sprzęt", "Surowe Sysfs"),
             selectedIndex = selectedSubTab,
             onSelect = onSelectSubTab,
             testTagPrefix = "diag_segment"
@@ -113,8 +113,8 @@ fun LazyListScope.diagnosticsSections(
                 val activeLocks = kernel.activeUserspaceWakelocks
                 TelemetryCard(accentGlow = if (activeLocks.isNotEmpty()) sem.crimson else null) {
                     SectionHeader(
-                        title = "Active Wakelocks",
-                        subtitle = "${activeLocks.size} currently keeping device awake",
+                        title = "Aktywne wakelocki",
+                        subtitle = "Obecnie utrzymujące wybudzenie: ${activeLocks.size}",
                         icon = Icons.Filled.LockOpen,
                         accentColor = if (activeLocks.isNotEmpty()) sem.crimson else sem.emerald,
                         trailing = {
@@ -131,7 +131,7 @@ fun LazyListScope.diagnosticsSections(
                                 } else {
                                     Icon(
                                         imageVector = Icons.Filled.Refresh,
-                                        contentDescription = "Refresh diagnostics",
+                                        contentDescription = "Odśwież diagnostykę",
                                         tint = sem.cyan
                                     )
                                 }
@@ -143,9 +143,9 @@ fun LazyListScope.diagnosticsSections(
                     if (activeLocks.isEmpty()) {
                         Text(
                             text = if (root.isGranted) {
-                                "No active app wakelocks are holding the CPU awake right now."
+                                "Żaden aktywny wakelock aplikacji nie utrzymuje obecnie wybudzenia CPU."
                             } else {
-                                "Grant root access in the System tab to inspect real-time app wakelocks."
+                                "Przyznaj dostęp root w zakładce Ustawienia, aby sprawdzać wakelocki aplikacji w czasie rzeczywistym."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -198,8 +198,8 @@ fun LazyListScope.diagnosticsSections(
                 val alarms = kernel.alarmWakeups
                 TelemetryCard(accentGlow = if (alarms.isNotEmpty()) sem.amber else null) {
                     SectionHeader(
-                        title = "Alarm Wakeups",
-                        subtitle = "${kernel.totalAlarmWakeups} background wakeups recorded",
+                        title = "Wybudzenia alarmów",
+                        subtitle = "Zarejestrowane wybudzenia w tle: ${kernel.totalAlarmWakeups}",
                         icon = Icons.Filled.Alarm,
                         accentColor = sem.amber
                     )
@@ -208,9 +208,9 @@ fun LazyListScope.diagnosticsSections(
                     if (alarms.isEmpty()) {
                         Text(
                             text = if (root.isGranted) {
-                                "No alarm wakeups reported yet."
+                                "Nie zarejestrowano jeszcze żadnych wybudzeń alarmów."
                             } else {
-                                "Grant root access in the System tab to inspect scheduled alarm wakeups."
+                                "Przyznaj dostęp root w zakładce Ustawienia, aby sprawdzać zaplanowane wybudzenia alarmów."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -249,7 +249,7 @@ fun LazyListScope.diagnosticsSections(
                                                     overflow = TextOverflow.Ellipsis
                                                 )
                                                 Text(
-                                                    text = "Running ${FormatUtils.formatDuration(alarm.totalRunningMs)}",
+                                                    text = "Czas działania: ${FormatUtils.formatDuration(alarm.totalRunningMs)}",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
@@ -257,7 +257,7 @@ fun LazyListScope.diagnosticsSections(
                                         }
                                         Spacer(modifier = Modifier.width(8.dp))
                                         StatusPillBadge(
-                                            label = "${alarm.wakeupCount} wakes",
+                                            label = "${alarm.wakeupCount} wybudzeń",
                                             color = if (alarm.wakeupCount >= 25) sem.crimson else sem.amber
                                         )
                                     }
@@ -283,8 +283,8 @@ fun LazyListScope.diagnosticsSections(
             item(key = "wakeup_sources") {
                 TelemetryCard {
                     SectionHeader(
-                        title = "Kernel Wakeup Sources",
-                        subtitle = "${kernel.activeKernelWakelockCount} hardware sources active",
+                        title = "Źródła wybudzania jądra",
+                        subtitle = "Aktywne źródła sprzętowe: ${kernel.activeKernelWakelockCount}",
                         icon = Icons.Filled.LockOpen,
                         accentColor = sem.violet
                     )
@@ -293,9 +293,9 @@ fun LazyListScope.diagnosticsSections(
                     if (kernel.wakeupSources.isEmpty()) {
                         Text(
                             text = if (root.isGranted) {
-                                "No kernel wakeup sources exposed on this kernel build."
+                                "Ta kompilacja jądra nie udostępnia źródeł wybudzania."
                             } else {
-                                "Grant root access in the System tab to view kernel wakeup sources."
+                                "Przyznaj dostęp root w zakładce Ustawienia, aby przeglądać źródła wybudzania jądra."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -332,7 +332,7 @@ fun LazyListScope.diagnosticsSections(
                                                         .padding(horizontal = 7.dp, vertical = 1.dp)
                                                 ) {
                                                     Text(
-                                                        text = "Active",
+                                                        text = "Aktywne",
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = sem.crimson
                                                     )
@@ -340,7 +340,7 @@ fun LazyListScope.diagnosticsSections(
                                             }
                                         }
                                         Text(
-                                            text = "${src.eventCount} events • ${src.wakeupCount} wakeups",
+                                            text = "Zdarzenia: ${src.eventCount} • Wybudzenia: ${src.wakeupCount}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -367,11 +367,11 @@ fun LazyListScope.diagnosticsSections(
                 val cores = kernel.cpuCores
                 TelemetryCard {
                     SectionHeader(
-                        title = "CPU Core Frequencies",
+                        title = "Częstotliwości rdzeni CPU",
                         subtitle = if (cores.isNotEmpty()) {
-                            "Average ${kernel.avgCpuMhz} MHz • Governor: ${cores.first().governor}"
+                            "Średnio ${kernel.avgCpuMhz} MHz • Zarządca: ${cores.first().governor}"
                         } else {
-                            "Processor scaling telemetry"
+                            "Telemetria skalowania procesora"
                         },
                         icon = Icons.Filled.Memory,
                         accentColor = sem.violet,
@@ -382,7 +382,7 @@ fun LazyListScope.diagnosticsSections(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
-                                    contentDescription = "Refresh hardware sensors",
+                                    contentDescription = "Odśwież czujniki sprzętowe",
                                     tint = sem.cyan
                                 )
                             }
@@ -416,12 +416,12 @@ fun LazyListScope.diagnosticsSections(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Text(
-                                                    text = "Core ${core.coreIndex}",
+                                                    text = "Rdzeń ${core.coreIndex}",
                                                     style = MaterialTheme.typography.labelMedium,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
                                                 Text(
-                                                    text = if (!core.online) "OFF"
+                                                    text = if (!core.online) "WYŁ."
                                                     else if (core.curFreqMhz > 0) "${core.curFreqMhz} MHz"
                                                     else "--",
                                                     style = MaterialTheme.typography.labelMedium.copy(
@@ -434,7 +434,7 @@ fun LazyListScope.diagnosticsSections(
                                             Spacer(modifier = Modifier.height(3.dp))
                                             Text(
                                                 text = if (core.maxFreqMhz > 0) {
-                                                    "Max ${core.maxFreqMhz} MHz • ${core.governor}"
+                                                    "Maks. ${core.maxFreqMhz} MHz • ${core.governor}"
                                                 } else {
                                                     core.governor
                                                 },
@@ -453,7 +453,7 @@ fun LazyListScope.diagnosticsSections(
                         }
                     } else {
                         Text(
-                            text = "Grant root access in the System tab to view live per-core CPU frequencies.",
+                            text = "Przyznaj dostęp root w zakładce Ustawienia, aby wyświetlać częstotliwości poszczególnych rdzeni CPU na żywo.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -464,8 +464,8 @@ fun LazyListScope.diagnosticsSections(
             item(key = "thermal_zones") {
                 TelemetryCard {
                     SectionHeader(
-                        title = "Device Thermal Sensors",
-                        subtitle = "${kernel.thermalZones.size} temperature zones monitored",
+                        title = "Czujniki termiczne urządzenia",
+                        subtitle = "Monitorowane strefy temperatury: ${kernel.thermalZones.size}",
                         icon = Icons.Filled.Thermostat,
                         accentColor = sem.amber,
                         trailing = {
@@ -475,7 +475,7 @@ fun LazyListScope.diagnosticsSections(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
-                                    contentDescription = "Refresh thermal sensors",
+                                    contentDescription = "Odśwież czujniki termiczne",
                                     tint = sem.amber
                                 )
                             }
@@ -486,9 +486,9 @@ fun LazyListScope.diagnosticsSections(
                     if (kernel.thermalZones.isEmpty()) {
                         Text(
                             text = if (root.isGranted) {
-                                "No active thermal sensors reported yet. Tap refresh to re-scan kernel thermal zones and Android Thermal HAL."
+                                "Nie wykryto jeszcze aktywnych czujników termicznych. Dotknij odświeżania, aby ponownie przeskanować strefy termiczne jądra i Android Thermal HAL."
                             } else {
-                                "Grant root access in the System tab to inspect all device thermal sensors."
+                                "Przyznaj dostęp root w zakładce Ustawienia, aby sprawdzać wszystkie czujniki termiczne urządzenia."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -553,8 +553,8 @@ fun LazyListScope.diagnosticsSections(
             item(key = "sysfs_nodes") {
                 TelemetryCard {
                     SectionHeader(
-                        title = "Power Supply Sysfs",
-                        subtitle = "${kernel.sysfsNodes.size} raw fuel-gauge nodes",
+                        title = "Zasilanie Sysfs (Power Supply)",
+                        subtitle = "Surowe węzły kontrolera baterii: ${kernel.sysfsNodes.size}",
                         icon = Icons.Filled.DeveloperBoard,
                         accentColor = sem.cyan,
                         trailing = {
@@ -564,7 +564,7 @@ fun LazyListScope.diagnosticsSections(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
-                                    contentDescription = "Refresh sysfs nodes",
+                                    contentDescription = "Odśwież węzły sysfs",
                                     tint = sem.cyan
                                 )
                             }
@@ -583,7 +583,12 @@ fun LazyListScope.diagnosticsSections(
                                 FilterChip(
                                     selected = selectedSysfsCategory == cat,
                                     onClick = { onSelectSysfsCategory(cat) },
-                                    label = { Text(cat, style = MaterialTheme.typography.labelMedium) },
+                                    label = {
+                                        Text(
+                                            text = if (cat == "All") "Wszystkie" else cat,
+                                            style = MaterialTheme.typography.labelMedium
+                                        )
+                                    },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = sem.cyan.copy(alpha = 0.18f),
                                         selectedLabelColor = sem.cyan
@@ -597,9 +602,9 @@ fun LazyListScope.diagnosticsSections(
                     if (visibleSysfs.isEmpty()) {
                         Text(
                             text = if (root.isGranted) {
-                                "No readable power_supply nodes detected."
+                                "Nie wykryto żadnych czytelnych węzłów power_supply."
                             } else {
-                                "Android restricts direct fuel-gauge sysfs reads without root. Standard battery readings remain active on Overview."
+                                "Android ogranicza bezpośredni odczyt sysfs kontrolera baterii bez uprawnień root. Standardowe odczyty baterii pozostają aktywne w zakładce Przegląd."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -621,7 +626,7 @@ fun LazyListScope.diagnosticsSections(
                                             color = sem.cyan
                                         )
                                         Text(
-                                            text = "Raw: ${node.rawValue}",
+                                            text = "Surowe: ${node.rawValue}",
                                             style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,
