@@ -162,8 +162,8 @@ fun LazyListScope.batteryAlertsSettingsItems(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SectionHeader(
-                    title = "Battery Alerts",
-                    subtitle = "Smart charge milestones, unplug warnings, heat & drain alerts",
+                    title = "Alerty baterii",
+                    subtitle = "Inteligentne progi ładowania, ostrzeżenia o odłączeniu, przegrzaniu i poborze",
                     icon = Icons.Filled.NotificationsActive,
                     accentColor = sem.amber,
                     modifier = Modifier.weight(1f)
@@ -193,12 +193,12 @@ fun LazyListScope.batteryAlertsSettingsItems(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Monitor battery alerts",
+                            text = "Monitoruj alerty baterii",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Works live and even while screen is off when BG Monitor is active",
+                            text = "Działa na żywo oraz przy wyłączonym ekranie, gdy aktywny jest monitor w tle",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -223,7 +223,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                             .fillMaxWidth()
                             .testTag("grant_alert_notifications_button")
                     ) {
-                        Text("Allow Notifications")
+                        Text("Zezwól na powiadomienia")
                     }
                 }
             }
@@ -241,13 +241,13 @@ fun LazyListScope.batteryAlertsSettingsItems(
 
             TelemetryCard(accentGlow = if (settings.alertsEnabled && activeMilestonesCount > 0) sem.emerald else null) {
                 SectionHeader(
-                    title = "Smart Milestones & Unplug",
-                    subtitle = "Gentle chimes & distinct haptic pulses at key charge levels",
+                    title = "Inteligentne progi i odłączenie",
+                    subtitle = "Dźwięk i wibracje po osiągnięciu kluczowych poziomów naładowania",
                     icon = Icons.Filled.BatteryChargingFull,
                     accentColor = sem.emerald,
                     trailing = {
                         StatusPillBadge(
-                            label = "$activeMilestonesCount active",
+                            label = "Aktywne: $activeMilestonesCount",
                             color = if (activeMilestonesCount > 0 && settings.alertsEnabled) sem.emerald else sem.mutedText
                         )
                     }
@@ -268,9 +268,9 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Icon(Icons.Filled.BatteryChargingFull, contentDescription = null, tint = sem.emerald, modifier = Modifier.size(20.dp))
                         Column {
-                            Text("Target Unplug Milestone", style = MaterialTheme.typography.titleSmall)
+                            Text("Docelowy próg odłączenia", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Chime & vibrate when charge reaches ${settings.chargeTargetPercent}%",
+                                text = "Dźwięk i wibracja po naładowaniu do ${settings.chargeTargetPercent}%",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -316,9 +316,9 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Icon(Icons.Filled.BatteryFull, contentDescription = null, tint = sem.emerald, modifier = Modifier.size(20.dp))
                         Column {
-                            Text("Full Charge (100%)", style = MaterialTheme.typography.titleSmall)
+                            Text("Pełne naładowanie (100%)", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Notify once battery hits 100% full",
+                                text = "Powiadom po osiągnięciu pełnych 100% baterii",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -349,9 +349,9 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Icon(Icons.Filled.BatteryAlert, contentDescription = null, tint = sem.crimson, modifier = Modifier.size(20.dp))
                         Column {
-                            Text("Low Battery Milestone", style = MaterialTheme.typography.titleSmall)
+                            Text("Próg niskiego poziomu baterii", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Warn when discharging drops to ${settings.lowBatteryThresholdPercent}% (now ${snap.levelPercent}%)",
+                                text = "Ostrzeż przy spadku do ${settings.lowBatteryThresholdPercent}% (teraz ${snap.levelPercent}%)",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -397,9 +397,9 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Icon(Icons.Filled.PowerOff, contentDescription = null, tint = sem.amber, modifier = Modifier.size(20.dp))
                         Column {
-                            Text("Charger Unplug Alert", style = MaterialTheme.typography.titleSmall)
+                            Text("Alert odłączenia ładowarki", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Detect loose cables or unexpected power loss while charging",
+                                text = "Wykrywa poluzowany kabel lub nagłą utratę zasilania podczas ładowania",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -422,18 +422,18 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Only if unplugged early",
+                                text = "Tylko przy przedwczesnym odłączeniu",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val targetRef = when {
-                                settings.chargeTargetEnabled -> "${settings.chargeTargetPercent}% target"
-                                settings.rootChargeLimitEnabled -> "${settings.rootChargeLimitPercent}% charge limit"
+                                settings.chargeTargetEnabled -> "celu ${settings.chargeTargetPercent}%"
+                                settings.rootChargeLimitEnabled -> "limitu ${settings.rootChargeLimitPercent}%"
                                 else -> "95%"
                             }
                             Text(
-                                text = "Skip alert when unplugging at or above $targetRef",
+                                text = "Pomiń alert po odłączeniu przy lub powyżej $targetRef",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -459,7 +459,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                 ) {
                     Icon(Icons.Filled.VolumeUp, contentDescription = null, tint = sem.pillAccent, modifier = Modifier.size(18.dp))
                     Text(
-                        text = "Alert Chime & Vibration",
+                        text = "Dźwięk i wibracje alertu",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -493,13 +493,13 @@ fun LazyListScope.batteryAlertsSettingsItems(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Respect Do Not Disturb & Silent",
+                            text = "Respektuj tryb Nie przeszkadzać i wyciszenie",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Mute chimes and haptics when DND or silent mode is active",
+                            text = "Wycisz dźwięki i wibracje, gdy aktywny jest tryb Nie przeszkadzać lub cichy",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -530,7 +530,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Test Chime & Vibration", color = sem.emerald)
+                    Text("Testuj dźwięk i wibracje", color = sem.emerald)
                 }
             }
         }
@@ -559,9 +559,9 @@ fun LazyListScope.batteryAlertsSettingsItems(
                     ) {
                         Icon(Icons.Filled.Thermostat, contentDescription = null, tint = sem.crimson, modifier = Modifier.size(20.dp))
                         Column {
-                            Text("Temperature Warning", style = MaterialTheme.typography.titleSmall)
+                            Text("Ostrzeżenie o temperaturze", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Notify above ${thermalSliderValue.roundToInt()}°C (now ${FormatUtils.formatTemp(snap.temperatureC)})",
+                                text = "Powiadom powyżej ${thermalSliderValue.roundToInt()}°C (teraz ${FormatUtils.formatTemp(snap.temperatureC)})",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -624,18 +624,18 @@ fun LazyListScope.batteryAlertsSettingsItems(
                             modifier = Modifier.size(20.dp)
                         )
                         Column {
-                            Text("High Drain Warning", style = MaterialTheme.typography.titleSmall)
+                            Text("Ostrzeżenie o wysokim poborze", style = MaterialTheme.typography.titleSmall)
                             Text(
                                 text = if (settings.highDrainAlertEnabled) {
                                     String.format(
                                         Locale.US,
-                                        "Notify above %d mA (~%.1f W) • now %.0f mA",
+                                        "Powiadom powyżej %d mA (~%.1f W) • teraz %.0f mA",
                                         snappedDrainMa,
                                         thresholdWatts,
                                         liveDrainMa
                                     )
                                 } else {
-                                    "Off — high discharge draw notifications muted"
+                                    "Wyłączone — powiadomienia o wysokim poborze prądu wyciszone"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -658,7 +658,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Trigger threshold",
+                            text = "Próg wyzwolenia",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -698,7 +698,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                         Text(
                             text = String.format(
                                 Locale.US,
-                                "%s max ~%.0f W (%d mA)",
+                                "%s maks. ~%.0f W (%d mA)",
                                 chipsetSpec.chipsetLabel,
                                 chipsetSpec.maxPowerWatts,
                                 chipsetSpec.maxDrainMa
@@ -718,7 +718,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                             enabled = settings.alertsEnabled,
                             label = {
                                 Text(
-                                    text = if (isAtChipsetMax) "Chipset Max" else "Set Chipset Max",
+                                    text = if (isAtChipsetMax) "Maks. układu" else "Ustaw maks. układu",
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             },
@@ -737,8 +737,8 @@ fun LazyListScope.batteryAlertsSettingsItems(
         item(key = "alerts_history_header") {
             val sem = LocalTelemetryColors.current
             SectionHeader(
-                title = "Recent Alerts",
-                subtitle = "${alertHistory.size} recorded events",
+                title = "Ostatnie alerty",
+                subtitle = "Zarejestrowane zdarzenia: ${alertHistory.size}",
                 icon = Icons.Filled.Warning,
                 accentColor = sem.amber,
                 trailing = {
@@ -749,7 +749,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.DeleteSweep,
-                                contentDescription = "Clear alert log",
+                                contentDescription = "Wyczyść dziennik alertów",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -762,7 +762,7 @@ fun LazyListScope.batteryAlertsSettingsItems(
             item(key = "alerts_empty") {
                 TelemetryCard {
                     Text(
-                        text = "All quiet — no battery milestones, unplug events, or safety alerts have fired yet.",
+                        text = "Brak zdarzeń — nie uruchomiono jeszcze żadnych progów baterii, odłączeń ani alertów bezpieczeństwa.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
